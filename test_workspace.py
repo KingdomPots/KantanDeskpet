@@ -113,8 +113,9 @@ def check_edit_history(editor, folder):
     Image.new("RGBA", (4, 4), "#f2aa00").save(path)
     with patch.object(QFileDialog, "getOpenFileName", return_value=(str(path), "")):
         editor.import_art()
-    editor.press(20, 20)
-    editor.release(24, 26)
+    assert editor.artwork.transform and editor.art().tobytes() == painted
+    editor.artwork.transform.nudge(1, 1)
+    editor.artwork.apply()
     imported = editor.art().tobytes()
     assert history.count() == 2 and imported != painted
     editor.undo_edit()

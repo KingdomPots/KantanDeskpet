@@ -3,11 +3,12 @@ import math
 import time
 from pathlib import Path
 from hashlib import sha256
+from artwork import Artwork
 
 from PIL import Image, ImageOps
 from PIL.ImageQt import ImageQt
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, QSettings, QSignalBlocker, QSize, Qt, QTimer
-from PySide6.QtGui import QPolygonF, QColor, QGuiApplication, QIcon, QPainter, QPen, QPixmap, QKeySequence, QShortcut, QUndoCommand, QUndoStack
+from PySide6.QtGui import QInputDevice, QPointingDevice, QPolygonF, QColor, QGuiApplication, QIcon, QPainter, QPen, QPixmap, QKeySequence, QShortcut, QUndoCommand, QUndoStack
 from PySide6.QtWidgets import (
     QBoxLayout, QButtonGroup, QCheckBox, QColorDialog, QComboBox, QDialog,
     QFileDialog, QGridLayout, QHBoxLayout, QInputDialog, QLabel,
@@ -163,6 +164,9 @@ class Canvas(QWidget):
         self.setCursor(Qt.ArrowCursor)
         self.bone_handle = None
         self.pointer_position = None
+        self.pen_down = False
+        self.pressure = 1.0
+        self.inverted = False
         if self.is_paint_surface():
             self.setMouseTracking(True)
             self.setTabletTracking(True)
@@ -173,7 +177,7 @@ class Canvas(QWidget):
     def brush_preview(self):
         return (self.is_paint_surface() and self.pointer_position is not None
                 and self.sheet().contains(self.pointer_position)
-                and not self.s.playing and self.s.floating is None
+                and not self.s.playing and not self.s.artwork.transform
                 and self.s.tool in ("Brush", "Pencil", "Eraser"))
 
     def sync_cursor(self):
@@ -209,9 +213,13 @@ class Canvas(QWidget):
         super().leaveEvent(event)
 
     def paint_brush_cursor(self, painter):
+        if self.is_paint_surface():
+            self.s.artwork.draw(painter, self.sheet())
         if not self.brush_preview():
             return
         radius = self.s.size.value() * self.sheet().width() / (2 * self.s.art().width)
+        if self.pen_down and (self.inverted or self.s.tool != "Pencil"):
+            radius *= 0.25 + 0.75 * self.pressure
         center = self.pointer_position
         painter.save()
         painter.setRenderHint(QPainter.Antialiasing)
@@ -280,7 +288,9 @@ class Canvas(QWidget):
 
     def start_pointer(self, event):
         if self.s.mode == "2D":
-            self.s.press(*self.point(event))
+            self.setFocus()
+            if not self.s.artwork.pointer("press", event):
+                self.s.press(*self.point(event), self.pressure, self.inverted)
             return
         if self.s.playing:
             self.s.toggle()
@@ -302,6 +312,8 @@ class Canvas(QWidget):
                 self.s.select_subject(name)
 
     def move_pointer(self, event):
+        if self.is_paint_surface() and self.s.artwork.pointer("move", event):
+            return
         if self.bone_handle:
             name, index = self.bone_handle
             x, y = self.scene_point(event)
@@ -327,28 +339,51 @@ class Canvas(QWidget):
             slider = self.s.upper if index == 1 else self.s.lower
             slider.setValue(round((angle+180) % 360-180))
         elif self.s.dragging:
-            self.s.queue_point(*self.point(event))
+            self.s.queue_point(*self.point(event), self.pressure)
 
     def end_pointer(self, event):
+        if self.is_paint_surface() and self.s.artwork.pointer("release", event):
+            return
         if self.bone_handle:
             self.bone_handle = None
             self.s.commit_edit()
         else:
-            self.s.release(*self.point(event))
+            self.s.release(*self.point(event), self.pressure)
 
     def tabletEvent(self, event):
         # Accept native tip events so Qt does not synthesize a second mouse stroke.
         event.accept()
-        self.track_pointer(event.position())
         kind = event.type()
+        if kind == QEvent.TabletPress and event.button() == Qt.LeftButton:
+            self.pen_down = True
+            self.inverted = event.pointerType() == QPointingDevice.PointerType.Eraser
+            self.pressure = 1.0
+        if self.pen_down and event.pointingDevice().capabilities() & QInputDevice.Capability.Pressure:
+            # Pen-up often carries zero. Keep the last contact width to the endpoint.
+            if kind != QEvent.TabletRelease or event.pressure() > 0:
+                self.pressure = max(0.0, min(1.0, event.pressure()))
+        self.track_pointer(event.position())
+        if not self.pen_down:
+            return
         if kind == QEvent.TabletPress and event.button() == Qt.LeftButton:
             self.start_pointer(event)
         elif kind == QEvent.TabletMove:
             self.move_pointer(event)
         elif kind == QEvent.TabletRelease and event.button() == Qt.LeftButton:
             self.end_pointer(event)
+            self.pen_down = self.inverted = False
+            self.pressure = 1.0
+            self.update_cursor_area()
+
+    def mouseDoubleClickEvent(self, event):
+        if self.is_paint_surface() and self.s.artwork.transform and self.s.artwork.transform.contains(*self.point(event)):
+            self.s.artwork.apply()
+        else:
+            self.mousePressEvent(event)
 
     def mousePressEvent(self, event):
+        if event.button() == Qt.RightButton and self.is_paint_surface() and self.s.artwork.transform:
+            self.s.artwork.transform.context_menu(self, event.globalPosition().toPoint())
         if event.button() == Qt.LeftButton:
             self.start_pointer(event)
 
@@ -387,7 +422,9 @@ class ComponentCanvas(Canvas):
         return (pos.x()-sheet.x())*w/sheet.width(), (pos.y()-sheet.y())*h/sheet.height()
 
     def start_pointer(self, event):
-        self.s.press(*self.point(event))
+        self.setFocus()
+        if not self.s.artwork.pointer("press", event):
+            self.s.press(*self.point(event), self.pressure, self.inverted)
 
 
 class ComponentPainter(DockWindow):
@@ -418,7 +455,7 @@ class ComponentPainter(DockWindow):
         self.build_panel_menu()
         add_help_menu(self)
         self.restore_workspace(studio.settings, "paint")
-        QShortcut(QKeySequence("Escape"), self, self.close)
+        studio.artwork.install(bind(self.menuBar().addMenu("Edit"), "setTitle", "Edit"))
 
     def refresh(self):
         layers = self.s.p.parts[self.s.part]
@@ -436,7 +473,7 @@ class ComponentPainter(DockWindow):
     def draw(self):
         layer = self.s.p.parts[self.s.part][self.s.layer]
         w, h = layer.image.size
-        status = tr("Drag imported art into position") if self.s.floating is not None else (
+        status = tr("Free Transform") if self.s.artwork.transform else (
             tr("Show this layer to paint on it") if not layer.visible else tr("{name} · {w} × {h} px").format(name=tr("Base") if layer.name == "Base" else layer.name, w=w, h=h)
         )
         self.hint.setText(status)
@@ -447,6 +484,7 @@ class ComponentPainter(DockWindow):
         if row >= 0:
             self.s.finish_stroke()
             self.s.layer = self.layers.count()-1-row
+            self.s.artwork.sync()
             self.draw()
 
     def toggle_layer(self, item):
@@ -509,6 +547,11 @@ class ComponentPainter(DockWindow):
 
     def closeEvent(self, event):
         self.s.finish_stroke()
+        if self.s.artwork.transform:
+            self.s.artwork.apply()
+            if self.s.artwork.transform:
+                event.ignore()
+                return
         self.save_workspace(self.s.settings, "paint")
         self.s.refresh()
         super().closeEvent(event)
@@ -849,7 +892,7 @@ class Studio(DockWindow):
         self.recovery_timer.setInterval(15000)
         self.recovery_timer.timeout.connect(self.autosave)
         self.recovery_timer.start()
-        self.floating = self.import_base = None
+        self.artwork = None
         self.history = QUndoStack(self)
         self.history.setUndoLimit(100)
         self.pending_edit = None
@@ -858,7 +901,7 @@ class Studio(DockWindow):
         self.stroke_timer = QTimer(self)
         self.stroke_timer.setSingleShot(True)
         self.stroke_timer.setTimerType(Qt.PreciseTimer)
-        self.stroke_timer.setInterval(6)
+        self.stroke_timer.setInterval(4)
         self.stroke_timer.timeout.connect(self.flush_points)
         self.rig_timer = QTimer(self)
         self.rig_timer.setSingleShot(True)
@@ -938,6 +981,7 @@ class Studio(DockWindow):
         ]
         if self.mode == "2D":
             commands.append(("Import art", "image-plus", self.import_art, "Import art (Ctrl+I)"))
+            commands.append(("Export art", "art-out", self.export_art, "Export art (Ctrl+Shift+E)"))
         for text, name, fn, tooltip in commands:
             action = bar.addAction(icon(name), text, fn)
             bind(action, "setText", text)
@@ -961,8 +1005,10 @@ class Studio(DockWindow):
 
     def build_tools(self, window):
         layout = window.panel("Paint tools", Qt.LeftDockWidgetArea)
+        layout.setSpacing(3)
+        layout.setContentsMargins(7, 4, 7, 4)
         grid = QGridLayout()
-        grid.setSpacing(4)
+        grid.setSpacing(3)
         layout.addLayout(grid)
         self.tools = QButtonGroup(self)
         self.tool_buttons = {}
@@ -970,28 +1016,41 @@ class Studio(DockWindow):
             ("Brush", "B", "brush"), ("Pencil", "P", "pencil"),
             ("Eraser", "E", "eraser"), ("Fill", "G", "paint-bucket"),
             ("Eyedropper", "I", "pipette"),
+            ("Move", "V", "move"), ("Rectangular marquee", "M", "marquee"), ("Lasso", "L", "lasso"),
         )
         for i, (name, key, asset) in enumerate(tools):
             b = QToolButton()
             b.setObjectName("iconCommand")
             decorate_button(b, asset, name, f"{name} ({key})")
-            b.setShortcut(key)
+            QShortcut(QKeySequence(key), window, lambda n=name: self.set_tool(n))
             b.setCheckable(True)
             b.clicked.connect(lambda checked, n=name: self.set_tool(n))
-            grid.addWidget(b, 0, i)
+            grid.addWidget(b, i//5, i%5)
             self.tools.addButton(b)
             self.tool_buttons[name] = b
         self.tool_buttons["Brush"].setChecked(True)
-        self.size = self.slider(layout, "Size", 1, 64, 4, " px")
+        transform = QToolButton()
+        transform.setObjectName("iconCommand")
+        decorate_button(transform, "transform", "Free Transform", "Free Transform (Ctrl+T)")
+        transform.clicked.connect(lambda: self.artwork.command(self.artwork.start))
+        grid.addWidget(transform, 1, 3)
+        self.brush_options = QWidget()
+        layout.addWidget(self.brush_options)
+        brush = QVBoxLayout(self.brush_options)
+        brush.setContentsMargins(0,0,0,0)
+        brush.setSpacing(2)
+        self.size = self.slider(brush, "Size", 1, 64, 4, " px")
         self.size.valueChanged.connect(self.update_paint_cursor)
-        self.hardness = self.slider(layout, "Hardness", 0, 100, 85, "%")
+        self.hardness = self.slider(brush, "Hardness", 0, 100, 85, "%")
+        self.artwork = Artwork(self, window, layout)
         row = QHBoxLayout()
         layout.addLayout(row)
         self.undo_button = button("Undo", self.undo_edit, row, "undo-2", compact=True, tooltip="Undo (Ctrl+Z)")
         self.redo_button = button("Redo", self.redo_edit, row, "redo-2", compact=True, tooltip="Redo (Ctrl+Y)")
         row.addStretch()
         if window is not self:
-            button("Import art", self.import_art, layout, "image-plus", tooltip="Import art (Ctrl+I)")
+            button("Import art", self.import_art, row, "image-plus", compact=True, tooltip="Import art (Ctrl+I)")
+            button("Export art", self.export_art, row, "art-out", compact=True, tooltip="Export art (Ctrl+Shift+E)")
         layout.addStretch()
         layout = window.panel("Colour palette", Qt.LeftDockWidgetArea)
         layout.parentWidget().setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
@@ -1274,6 +1333,7 @@ class Studio(DockWindow):
 
     def sync_drawing(self, index):
         self.frame = index
+        self.artwork.sync()
         count = len(self.p.actions[self.action])
         with QSignalBlocker(self.timeline):
             self.timeline.setCurrentRow(index)
@@ -1396,6 +1456,10 @@ class Studio(DockWindow):
             self.change_component_value("Move limb attachment", self.p.attachments, point)
 
     def resize_canvas(self):
+        if self.artwork.transform:
+            self.artwork.apply()
+            if self.artwork.transform:
+                return
         from canvas_resize import ResizeDialog
         if self.resize_dialog is not None:
             self.resize_dialog.raise_()
@@ -1498,6 +1562,9 @@ class Studio(DockWindow):
         self.redo_action.setIcon(icon("redo-2"))
         self.redo_action.setShortcuts(["Ctrl+Y", "Ctrl+Shift+Z"])
         self.history.indexChanged.connect(self.update_history_controls)
+        if self.mode == "2D":
+            self.artwork.install(edit)
+        bind(file.addAction("Export art…", self.export_art), "setText", "Export art…")
         if self.mode == "Skeletal":
             self.toolbar.insertSeparator(self.document_action)
             for command in (self.undo_action, self.redo_action):
@@ -1586,6 +1653,7 @@ class Studio(DockWindow):
         return self.p.parts[self.part][self.layer].image
 
     def refresh(self):
+        self.artwork.sync()
         flat = self.mode == "2D"
         if not flat:
             with QSignalBlocker(self.subjects):
@@ -1659,7 +1727,7 @@ class Studio(DockWindow):
             self.canvas.sync_cursor()
             self.canvas.update()
         target = tr(self.part) if self.mode == "Skeletal" else tr("{action}   /   Frame {i}").format(action=action_name(self.action), i=self.frame+1)
-        self.statusBar().showMessage(tr("Drag imported art into position") if self.floating else
+        self.statusBar().showMessage(tr("Free Transform") if self.artwork.transform else
                                      tr("Playing") + "   /   " + action_name(self.action) if self.playing else
                                      tr("{action}   /   Pose   ·   {part}").format(action=action_name(self.action), part=tr(self.part)) if self.pose_mode else
                                      target if self.mode == "Skeletal" else
@@ -1818,6 +1886,7 @@ class Studio(DockWindow):
         self.painter.refresh()
         self.painter.raise_()
         self.painter.activateWindow()
+        self.painter.canvas.setFocus()
 
     def show_companion(self, settings=False):
         if not self.pet.isVisible():
@@ -1871,7 +1940,13 @@ class Studio(DockWindow):
 
     def set_tool(self, name):
         self.finish_stroke()
+        if self.artwork.transform:
+            self.artwork.apply()
+            if self.artwork.transform:
+                self.tool_buttons[self.tool].setChecked(True)
+                return
         self.tool = name
+        self.artwork.options()
         self.tool_buttons[name].setChecked(True)
         self.size.setEnabled(name in ("Brush","Pencil","Eraser"))
         self.hardness.setEnabled(name in ("Brush","Eraser"))
@@ -1888,29 +1963,37 @@ class Studio(DockWindow):
         if colour.isValid():
             self.set_colour(colour.name())
 
-    def press(self, x, y):
+    def press(self, x, y, pressure=1.0, inverted=False):
         if self.mode == "Skeletal" and not self.p.parts[self.part][self.layer].visible:
             return
-        if self.floating is None:
-            was_playing = self.playing
+        if self.playing:
             self.stop()
-            if was_playing:
-                self.draw()
+            self.draw()
+        else:
+            self.finish_stroke()
         image = self.art()
         if not (0 <= x < image.width and 0 <= y < image.height):
             self.draw()
             return
-        if self.floating is None and self.tool != "Eyedropper":
+        if self.tool == "Fill" and self.artwork.mask and not self.artwork.mask.getpixel((int(x),int(y))):
+            return
+        self.stroke_tool = "Eraser" if inverted and self.tool in ("Brush", "Pencil") else self.tool
+        if self.tool != "Eyedropper":
             self.rig_timer.stop()
-            self.begin_art_edit(self.tool)
-        self.dragging = self.floating is not None or self.tool not in ("Fill","Eyedropper")
-        self.apply_points([(x, y)], first=True)
+            self.begin_art_edit(self.stroke_tool)
+        self.dragging = self.tool not in ("Fill","Eyedropper")
+        self.last_sample = (x, y, pressure)
+        self.apply_points([self.last_sample], first=True)
         if not self.dragging:
             self.commit_edit()
             self.refresh()
 
-    def queue_point(self, x, y):
-        self.pending_points.append((x, y))
+    def queue_point(self, x, y, pressure=1.0):
+        sample = (x, y, pressure)
+        if sample == self.last_sample:
+            return
+        self.last_sample = sample
+        self.pending_points.append(sample)
         if not self.stroke_timer.isActive():
             self.stroke_timer.start()
 
@@ -1921,16 +2004,16 @@ class Studio(DockWindow):
             self.apply_points(points)
 
     def finish_stroke(self):
-        painted = self.dragging and self.floating is None
+        painted = self.dragging
         if self.dragging:
             self.flush_points()
             self.dragging = False
-        if self.floating is not None or self.import_base is not None:
-            self.floating = self.import_base = None
+
         if self.pending_edit and self.pending_edit[0] in ("Brush", "Pencil", "Eraser", "Import art"):
             self.commit_edit()
         if painted:
-            self.engine.finish(self.art())
+            if not self.artwork.mask:
+                self.engine.finish(self.art())
             self.update_painted_art()
 
     def update_painted_art(self):
@@ -1951,24 +2034,29 @@ class Studio(DockWindow):
             # Keep back-to-back strokes responsive while the component is live.
             self.rig_timer.start()
 
-    def release(self, x, y):
+    def release(self, x, y, pressure=1.0):
         if self.dragging:
-            placing = self.floating is not None
-            self.pending_points.append((x, y))
+            self.queue_point(x, y, pressure)
             self.finish_stroke()
-            if placing:
-                self.refresh()
 
     def apply_points(self, points, *, first=False):
-        if self.floating is not None:
-            self.place(*points[-1])
-            self.draw()
+        mask = self.artwork.mask
+        before = self.art().copy() if mask and self.tool != "Eyedropper" else None
+        if mask and self.tool == "Fill":
+            from PIL import ImageDraw
+            x, y = map(int, points[0][:2])
+            marker = (1,2,3,0) if before.getpixel((x,y)) != (1,2,3,0) else (4,5,6,0)
+            self.art().paste(marker, (0,0,*before.size), ImageOps.invert(mask))
+            ImageDraw.floodfill(self.art(), (x,y), QColor(self.colour).getRgb())
+            self.art().paste(before, (0,0), ImageOps.invert(mask))
             return
         if first:
-            value = self.engine.begin(self.art(), self.tool, self.size.value(),
+            value = self.engine.begin(self.art(), self.stroke_tool, self.size.value(),
                                       self.hardness.value(), self.colour, points)
         else:
-            value = self.engine.sample(self.art(), self.tool, points)
+            value = self.engine.sample(self.art(), self.stroke_tool, points)
+        if before:
+            self.art().paste(before, (0,0), ImageOps.invert(mask))
         if not value:
             return
         if self.tool == "Eyedropper":
@@ -1984,6 +2072,8 @@ class Studio(DockWindow):
                 self.painter.canvas.update_patch(*value)
 
     def import_art(self):
+        if self.artwork.transform:
+            return
         owner = self
         if self.mode == "Skeletal":
             if not self.painter.isVisible():
@@ -2001,17 +2091,13 @@ class Studio(DockWindow):
             QMessageBox.warning(self, tr("Import art"), tr(str(exc)))
             return
         self.stop()
-        self.import_base = self.art()
-        self.begin_art_edit("Import art")
         image.thumbnail(self.art().size, Image.Resampling.LANCZOS)
-        self.floating = image
-        self.place(self.art().width/2, self.art().height/2)
-        self.refresh()
+        self.artwork.start(image)
 
-    def place(self, x, y):
-        image = self.floating
-        self.art().paste(self.import_base, (0,0))
-        self.art().alpha_composite(image, (round(x-image.width/2),round(y-image.height/2)))
+    def export_art(self):
+        if self.mode == "Skeletal" and not self.painter.isVisible():
+            self.open_painter()
+        self.artwork.command(self.artwork.export)
 
     @property
     def dirty(self):
@@ -2027,7 +2113,8 @@ class Studio(DockWindow):
             {name: holds.copy() for name, holds in self.p.holds.items()},
             self.p.lengths.copy(), self.p.loops.copy(), self.p.rules.copy(), self.p.ground,
             (self.action, self.frame, self.part, self.layer, self.pose_mode,
-             self.scrubber.value() if self.mode == "Skeletal" else 0),
+             self.scrubber.value() if self.mode == "Skeletal" else 0,
+             self.artwork.mask if self.artwork.target == self.artwork.key() else None),
         )
 
     def begin_edit(self, label):
@@ -2069,7 +2156,9 @@ class Studio(DockWindow):
         self.p.holds = {name: values.copy() for name, values in holds.items()}
         self.p.lengths, self.p.loops, self.p.rules = lengths.copy(), loops.copy(), rules.copy()
         self.p.ground = ground
-        self.action, self.frame, self.part, self.layer, pose_mode, frame = selection
+        self.action, self.frame, self.part, self.layer, pose_mode, frame, mask = selection
+        self.artwork.cancel()
+        self.artwork.select(mask)
         if self.mode == "Skeletal":
             self.sync_scrubber_range(frame)
             self.pose_toggle.setChecked(pose_mode)
@@ -2088,6 +2177,9 @@ class Studio(DockWindow):
         self.setWindowModified(self.dirty)
 
     def undo_edit(self):
+        if self.artwork.transform:
+            self.artwork.cancel()
+            return
         self.stop()
         self.canvas.bone_handle = None
         self.commit_edit()
@@ -2100,6 +2192,8 @@ class Studio(DockWindow):
         self.history.redo()
 
     def play(self):
+        self.artwork.cancel()
+        self.artwork.select(None)
         self.finish_stroke()
         self.commit_edit()
         self.playing = True
@@ -2153,6 +2247,10 @@ class Studio(DockWindow):
         self.refresh()
 
     def save(self, choose=False, *, separate=False):
+        if self.artwork.transform:
+            self.artwork.apply()
+            if self.artwork.transform:
+                return False
         self.finish_stroke()
         self.commit_edit()
         path = None if choose else self.path
@@ -2247,6 +2345,11 @@ class Studio(DockWindow):
             self.refresh()
 
     def closeEvent(self, event):
+        if self.artwork.transform:
+            self.artwork.apply()
+            if self.artwork.transform:
+                event.ignore()
+                return
         self.finish_stroke()
         self.commit_edit()
         if not self.leave():

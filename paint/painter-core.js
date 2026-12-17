@@ -233,6 +233,34 @@ var DeskpetPaint = (() => {
     ctx2.restore();
     return d - dist;
   }
+  function strokeSegmentPressure(ctx2, from, to, leftover, fromPressure, toPressure, tipAt) {
+    const tipEnd = tipAt(toPressure);
+    if (isPixelTip(tipEnd)) {
+      return strokePixelSegment(ctx2, from, to, tipEnd);
+    }
+    if (!from) {
+      stampOnce(ctx2, tipEnd, to.x, to.y);
+      return spacingFor(tipEnd);
+    }
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 1e-3) return leftover;
+    const ux = dx / dist;
+    const uy = dy / dist;
+    let d = leftover;
+    ctx2.save();
+    applyComposite(ctx2, tipEnd);
+    while (d <= dist) {
+      const t = dist > 0 ? d / dist : 1;
+      const p = fromPressure + (toPressure - fromPressure) * t;
+      const tip2 = tipAt(p);
+      stampSoftRaw(ctx2, tip2, from.x + ux * d, from.y + uy * d);
+      d += spacingFor(tip2);
+    }
+    ctx2.restore();
+    return d - dist;
+  }
 
   // ../KantanPainter/packages/painter-core/src/floodFill.ts
   function clampFillRegion(region, width, height) {
@@ -360,6 +388,9 @@ var DeskpetPaint = (() => {
       raw += String.fromCharCode(...bytes.subarray(i, i + 8192));
     return JSON.stringify([x, y, width, height, btoa(raw)]);
   }
+  function pressureTip(pressure) {
+    return { ...tip, size: Math.max(1, tip.size * (0.25 + 0.75 * pressure)) };
+  }
   function sample(tool, points) {
     const [x, y] = points[0];
     const { width, height } = canvas;
@@ -383,9 +414,23 @@ var DeskpetPaint = (() => {
     }
     const start = previous || { x, y };
     let minX = start.x, maxX = start.x, minY = start.y, maxY = start.y;
-    for (const [px, py] of points) {
-      const point = { x: px, y: py };
-      spacing = strokeSegment(ctx, previous, point, tip, spacing);
+    for (const [px, py, pressure = 1] of points) {
+      const point = { x: px, y: py, pressure };
+      const last = previous?.pressure ?? pressure;
+      if (tool === "Pencil" || pressure === 1 && last === 1) {
+        spacing = strokeSegment(ctx, previous, point, tip, spacing);
+      } else {
+        const grow = previous && previous.x === px && previous.y === py && pressure > last;
+        spacing = strokeSegmentPressure(
+          ctx,
+          grow ? null : previous,
+          point,
+          spacing,
+          last,
+          pressure,
+          pressureTip
+        );
+      }
       previous = point;
       minX = Math.min(minX, px);
       maxX = Math.max(maxX, px);

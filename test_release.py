@@ -47,7 +47,7 @@ def test_reopening_after_save_uses_saved_content(folder):
     for current in (path, None):
         pet = Project("2D")
         save_project(pet, path)
-        editor = Mock(mode="2D", path=current, p=pet, dirty=True,
+        editor = Mock(mode="2D", artwork=Mock(transform=None), path=current, p=pet, dirty=True,
                       saved_version=(current, revision(path)) if current else None)
         editor.leave.side_effect = lambda: Studio.leave(editor)
         editor.save.side_effect = lambda: Studio.save(editor)

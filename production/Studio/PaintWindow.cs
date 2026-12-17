@@ -18,12 +18,12 @@ using Windows.Storage.Streams;
 
 namespace Deskpet.Studio;
 
-internal sealed class PaintWindow : Window
+internal sealed partial class PaintWindow : Window
 {
     private readonly CanvasControl canvas = new() { IsHitTestVisible = false };
     private readonly Grid inputSurface = new()
     {
-        Width = 480, Height = 480, Background = new SolidColorBrush(Colors.Transparent),
+        IsTabStop = true, Width = 480, Height = 480, Background = new SolidColorBrush(Colors.Transparent),
         HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
     };
     private readonly Grid viewport = new();
@@ -42,18 +42,21 @@ internal sealed class PaintWindow : Window
     private readonly TextBlock toolsTitle = new(), paletteTitle = new(), sizeValue = new(), hardnessValue = new();
     private readonly SkeletalEditSession? session;
     private readonly string component;
-    private readonly int layer;
+    private int layer;
+    public int ActiveLayer => layer;
     private float width = 480;
     private float height = 480;
     private float zoom = 1;
     private uint? pointer;
     private Vector2 previous;
+    private PaintTool strokeTool;
+    private float previousDiameter;
     private readonly Button undoButton = new() { Content = AppLanguage.Get("Undo stroke"), IsEnabled = false };
     private readonly Button redoButton = new() { Content = AppLanguage.Get("Redo stroke"), IsEnabled = false };
     private readonly Button resize = new(), import = new();
     private readonly TextBlock status = new();
     private bool busy;
-    public bool IsBusy => busy || pointer != null;
+    public bool IsBusy => busy || pointer != null || floating != null;
 
     public void RefreshLanguage()
     {
@@ -76,7 +79,7 @@ internal sealed class PaintWindow : Window
         UpdateLabels();
         undoButton.Content = AppLanguage.Get("Undo");
         redoButton.Content = AppLanguage.Get("Redo");
-        import.Content = AppLanguage.Get("Import art");
+        RefreshArtTools();
         resize.Content = AppLanguage.Get("Resize canvas…");
         ToolTipService.SetToolTip(undoButton, AppLanguage.Get(session == null ? "Undo the last stroke." : "Undo the last edit."));
         ToolTipService.SetToolTip(redoButton, AppLanguage.Get("Redo the last edit."));
@@ -103,7 +106,7 @@ internal sealed class PaintWindow : Window
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-        var sidebar = new StackPanel { Padding = new Thickness(10), Spacing = 10, Background = Brush(0x29, 0x2e, 0x33) };
+        var sidebar = new StackPanel { Padding = new Thickness(10), Spacing = 5, Background = Brush(0x29, 0x2e, 0x33) };
         sidebar.Children.Add(toolsTitle);
         var toolbar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
         AddTool(toolbar, layout, PaintTool.Brush, VirtualKey.B, "B", "brush");
@@ -112,6 +115,7 @@ internal sealed class PaintWindow : Window
         AddTool(toolbar, layout, PaintTool.Fill, VirtualKey.G, "G", "paint-bucket");
         AddTool(toolbar, layout, PaintTool.Eyedropper, VirtualKey.I, "I", "pipette");
         sidebar.Children.Add(toolbar);
+        BuildArtTools(sidebar, layout);
         sidebar.Children.Add(sizeValue);
         sidebar.Children.Add(size);
         sidebar.Children.Add(hardnessValue);
@@ -122,7 +126,7 @@ internal sealed class PaintWindow : Window
         history.Children.Add(undoButton);
         history.Children.Add(redoButton);
         sidebar.Children.Add(history);
-        sidebar.Children.Add(import);
+
         import.Click += async (_, _) => await ImportArt();
         AddShortcut(layout, VirtualKey.I, VirtualKeyModifiers.Control, () => _ = ImportArt());
         if (session != null)
@@ -194,19 +198,25 @@ internal sealed class PaintWindow : Window
                 args.DrawingSession.DrawImage(artwork,
                     new Rect(0, 0, inputSurface.Width, inputSurface.Height),
                     new Rect(0, 0, width, height), 1, CanvasImageInterpolation.NearestNeighbor);
+            DrawOverlay(args.DrawingSession);
         };
         inputSurface.PointerPressed += OnPress;
         inputSurface.PointerMoved += OnMove;
-        inputSurface.PointerReleased += OnRelease;
-        inputSurface.PointerCaptureLost += OnRelease;
-        inputSurface.PointerCanceled += OnRelease;
+        inputSurface.PointerReleased += (_, e) => OnRelease(e, released: true);
+        inputSurface.PointerCaptureLost += (_, e) => OnRelease(e, released: false);
+        inputSurface.PointerCanceled += (_, e) => OnRelease(e, released: false);
         undoButton.Click += async (_, _) => await ChangeHistory(redo: false);
         redoButton.Click += async (_, _) => await ChangeHistory(redo: true);
-        AppWindow.Closing += (_, args) => args.Cancel = IsBusy;
+        AppWindow.Closing += (_, args) => {
+            args.Cancel = IsBusy;
+            if (!busy && pointer == null && floating != null)
+                status.Text = T("Apply the transform before continuing.");
+        };
         Closed += (_, _) =>
         {
-            canvas.RemoveFromVisualTree();
+            ants.Stop();
             ReleaseTargets();
+            canvas.RemoveFromVisualTree();
         };
     }
 
@@ -215,13 +225,25 @@ internal sealed class PaintWindow : Window
     private static void AddShortcut(UIElement element, VirtualKey key, VirtualKeyModifiers modifiers, Action invoke)
     {
         var shortcut = new KeyboardAccelerator { Key = key, Modifiers = modifiers };
-        shortcut.Invoked += (_, args) => { invoke(); args.Handled = true; };
+        shortcut.Invoked += (_, args) => {
+            if (element.XamlRoot == null || FocusManager.GetFocusedElement(element.XamlRoot) is TextBox) return;
+            invoke(); args.Handled = true;
+        };
         element.KeyboardAccelerators.Add(shortcut);
     }
 
     private void AddTool(Panel toolbar, UIElement layout, PaintTool mode, VirtualKey key, string label, string icon)
     {
         var button = new ToggleButton { Content = label, Tag = label, Width = 34, Height = 34, Padding = new Thickness(4) };
+        LoadIcon(button, icon);
+        tools.Add(mode, button);
+        button.Click += (_, _) => SelectTool(mode);
+        AddShortcut(layout, key, VirtualKeyModifiers.None, () => SelectTool(mode));
+        toolbar.Children.Add(button);
+    }
+
+    private static void LoadIcon(ContentControl button, string icon)
+    {
         button.Loaded += async (_, _) =>
         {
             try
@@ -238,15 +260,12 @@ internal sealed class PaintWindow : Window
                 // The labelled shortcut remains available if the icon cannot load.
             }
         };
-        tools.Add(mode, button);
-        button.Click += (_, _) => SelectTool(mode);
-        AddShortcut(layout, key, VirtualKeyModifiers.None, () => SelectTool(mode));
-        toolbar.Children.Add(button);
     }
 
     private void SelectTool(PaintTool mode)
     {
         if (!IsBusy) tool = mode;
+        ShowContext();
         foreach (var (choice, button) in tools)
             button.IsChecked = choice == tool;
         size.IsEnabled = tool is PaintTool.Brush or PaintTool.Pencil or PaintTool.Eraser;
@@ -297,6 +316,8 @@ internal sealed class PaintWindow : Window
         try
         {
             ReleaseTargets();
+            if (session != null) layer = Math.Min(layer, session.Rig.Component(component).Layers.Count - 1);
+            RefreshLanguage();
             var png = session?.Image(component, layer) ?? frames?.Image(action, frame);
             using var stream = png == null ? null : await OpenPng(png);
             using var source = stream == null ? null : await CanvasBitmap.LoadAsync(canvas, stream, 96);
@@ -336,6 +357,11 @@ internal sealed class PaintWindow : Window
 
     private async Task ChangeHistory(bool redo)
     {
+        if (!redo && !busy && pointer == null && floating != null)
+        {
+            CancelArt();
+            return;
+        }
         if (IsBusy || !(redo ? redoButton.IsEnabled : undoButton.IsEnabled))
             return;
         if (redo)
@@ -356,7 +382,8 @@ internal sealed class PaintWindow : Window
     {
         undoButton.IsEnabled = !IsBusy && (session?.CanUndo ?? frames?.CanUndo ?? false);
         redoButton.IsEnabled = !IsBusy && (session?.CanRedo ?? frames?.CanRedo ?? false);
-        resize.IsEnabled = import.IsEnabled = !IsBusy;
+        export.IsEnabled = resize.IsEnabled = import.IsEnabled = !IsBusy;
+        transform.IsEnabled = !IsBusy;
     }
 
     private async void OnPress(object sender, PointerRoutedEventArgs args)
@@ -364,13 +391,15 @@ internal sealed class PaintWindow : Window
         var point = args.GetCurrentPoint(inputSurface);
         var penContact = args.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen
                          && point.IsInContact;
-        if (pixels == null || IsBusy || !(point.Properties.IsLeftButtonPressed || penContact))
+        if (pixels == null || busy || pointer != null || !(point.Properties.IsLeftButtonPressed || penContact))
             return;
+        inputSurface.Focus(FocusState.Programmatic);
         previous = ToVector(point.Position);
         int x = (int)MathF.Floor(previous.X), y = (int)MathF.Floor(previous.Y);
         if (!pixels.Contains(x, y))
             return;
         args.Handled = true;
+        if (BeginGesture(args)) return;
         if (tool == PaintTool.Eyedropper)
         {
             picker.Color = pixels.Sample(x, y);
@@ -386,6 +415,8 @@ internal sealed class PaintWindow : Window
         if (!inputSurface.CapturePointer(args.Pointer))
             return;
         pointer = point.PointerId;
+        strokeTool = PenTip.Tool(tool, penContact && (point.Properties.IsEraser || point.Properties.IsInverted));
+        previousDiameter = 0;
         UpdateHistoryButtons();
         DrawSamples([point]);
     }
@@ -394,21 +425,28 @@ internal sealed class PaintWindow : Window
     {
         if (pointer != args.Pointer.PointerId)
             return;
-        DrawSamples(args.GetIntermediatePoints(inputSurface).Reverse());
+        if (UpdateGesture(args)) return;
+        var samples = args.GetIntermediatePoints(inputSurface);
+        DrawSamples(samples.Reverse());
         args.Handled = true;
     }
 
     private void DrawSamples(IEnumerable<Microsoft.UI.Input.PointerPoint> points)
     {
         if (pixels == null) return;
+        float baseSize = (float)size.Value;
+        float edge = (float)hardness.Value / 100;
         foreach (var point in points)
         {
+            bool pen = point.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen;
+            if (pen && !point.IsInContact) continue;
             var next = Vector2.Clamp(ToVector(point.Position), new Vector2(-64), new Vector2(width + 64, height + 64));
-            float diameter = (float)size.Value;
-            if (tool != PaintTool.Pencil && point.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen)
-                diameter *= 0.25f + 0.75f * Math.Clamp(point.Properties.Pressure, 0, 1);
-            pixels.Stroke(previous, next, diameter, (float)hardness.Value / 100, tool, colour);
+            float diameter = pen ? PenTip.Diameter(baseSize, strokeTool, point.Properties.Pressure) : baseSize;
+            if (pen && next == previous && diameter == previousDiameter) continue;
+            float start = previousDiameter == 0 ? diameter : previousDiameter;
+            pixels.Stroke(previous, next, start, diameter, edge, strokeTool, colour);
             previous = next;
+            previousDiameter = diameter;
         }
         UploadChanges();
     }
@@ -421,12 +459,30 @@ internal sealed class PaintWindow : Window
         return true;
     }
 
-    private async void OnRelease(object sender, PointerRoutedEventArgs args)
+    private async void OnRelease(PointerRoutedEventArgs args, bool released)
     {
         if (pointer != args.Pointer.PointerId)
             return;
+        // Pen-up often reports zero pressure. Preserve the last contact width and
+        // finish at the release coordinate, but never paint a lost capture as a tip.
+        if (released)
+        {
+            if (!UpdateGesture(args) && args.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen && pixels != null)
+            {
+                DrawSamples(args.GetIntermediatePoints(inputSurface).Reverse());
+                var end = Vector2.Clamp(ToVector(args.GetCurrentPoint(inputSurface).Position),
+                                        new Vector2(-64), new Vector2(width + 64, height + 64));
+                if (end != previous)
+                {
+                    pixels.Stroke(previous, end, previousDiameter, previousDiameter,
+                                  (float)hardness.Value / 100, strokeTool, colour);
+                    UploadChanges();
+                }
+            }
+        }
         pointer = null;
         inputSurface.ReleasePointerCapture(args.Pointer);
+        if (await EndGesture()) return;
         await CommitArtwork();
     }
 
@@ -443,15 +499,7 @@ internal sealed class PaintWindow : Window
             var file = await filePicker.PickSingleFileAsync();
             if (file == null) return;
             using var source = await CanvasBitmap.LoadAsync(canvas, file.Path, 96);
-            float scale = (float)Math.Min(1, Math.Min(width / source.Size.Width, height / source.Size.Height));
-            double imageWidth = source.Size.Width * scale;
-            double imageHeight = source.Size.Height * scale;
-            using (var drawing = artwork.CreateDrawingSession())
-                drawing.DrawImage(source, new Rect((width - imageWidth) / 2, (height - imageHeight) / 2,
-                    imageWidth, imageHeight), new Rect(0, 0, source.Size.Width, source.Size.Height));
-            pixels = new PaintPixels(artwork.GetPixelBytes(), (int)width, (int)height);
-            canvas.Invalidate();
-            await CommitArtwork();
+            PlaceImage(source);
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Runtime.InteropServices.COMException)
         {
@@ -471,14 +519,7 @@ internal sealed class PaintWindow : Window
         UpdateHistoryButtons();
         try
         {
-            using var png = new InMemoryRandomAccessStream();
-            await artwork.SaveAsync(png, CanvasBitmapFileFormat.Png);
-            png.Seek(0);
-            using var reader = new DataReader(png);
-            var bytes = new byte[checked((int)png.Size)];
-            if (await reader.LoadAsync((uint)bytes.Length) != bytes.Length)
-                throw new IOException(AppLanguage.Get("The painted layer could not be read."));
-            reader.ReadBytes(bytes);
+            var bytes = await Encode(artwork);
             session?.ReplaceImage(component, layer, bytes);
             frames?.ReplaceImage(action, frame, bytes);
         }
@@ -499,6 +540,8 @@ internal sealed class PaintWindow : Window
 
     private void ReleaseTargets()
     {
+        CancelArt();
+        SetMask(null);
         artwork?.Dispose();
         artwork = null;
         pixels = null;

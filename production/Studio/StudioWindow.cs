@@ -590,14 +590,27 @@ internal sealed class StudioWindow : Window
                 return;
             if (edit == null && (drawingEdit == null || DrawingAction == null))
                 return;
-            painter = new PaintWindow(edit, SelectedPart ?? "", layer ?? 0, pose,
-                frames: drawingEdit, action: DrawingAction ?? "", frame: DrawingFrame);
+            try
+            {
+                painter = new PaintWindow(edit, SelectedPart ?? "", layer ?? 0, pose,
+                    frames: drawingEdit, action: DrawingAction ?? "", frame: DrawingFrame);
+            }
+            catch (Exception error)
+            {
+                status.Text = $"{AppLanguage.Get("Error")}: {error.Message}";
+                return;
+            }
             UpdateEditingButtons();
             painter.Closed += async (_, _) =>
             {
+                var index = painter?.ActiveLayer;
                 painter = null;
                 if (closing)
                     return;
+                if (edit != null && index.HasValue) {
+                    SelectComponent();
+                    paintLayers.SelectedIndex = Math.Max(0, paintLayers.Items.Count - 1 - index.Value);
+                }
                 UpdateEditingButtons();
                 await ShowDrawingFrame();
                 await rigPreview.Reload();

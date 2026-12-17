@@ -150,11 +150,11 @@ public sealed class SkeletalRig
     }
 
     private const int PixelLimit = 4_194_304;
-    public bool FitsBudget(RigComponent part, CanvasGeometry geometry) =>
+    public bool FitsBudget(RigComponent part, CanvasGeometry geometry, int extraLayers = 0) =>
         Components.Sum(p =>
         {
             var g = p == part ? geometry : p.Geometry;
-            return (long)g.Width * g.Height * p.Layers.Count;
+            return (long)g.Width * g.Height * (p.Layers.Count + (p == part ? extraLayers : 0));
         }) <= PixelLimit;
 
     public RigBox Box(RigComponent part) => Box(part, part.Geometry, part.Scale);

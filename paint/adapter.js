@@ -1,5 +1,5 @@
 // Deskpet adapter. Bundle with the sibling KantanPainter checkout (see README).
-import {strokeSegment} from '../../KantanPainter/packages/painter-core/src/brushEngine';
+import {strokeSegment, strokeSegmentPressure} from '../../KantanPainter/packages/painter-core/src/brushEngine';
 import {floodFillContiguous} from '../../KantanPainter/packages/painter-core/src/floodFill';
 import {sampleHexAt} from '../../KantanPainter/packages/painter-core/src/colorSample';
 
@@ -41,6 +41,10 @@ function patch(x, y, width, height) {
   return JSON.stringify([x, y, width, height, btoa(raw)]);
 }
 
+function pressureTip(pressure) {
+  return {...tip, size: Math.max(1, tip.size * (0.25 + 0.75 * pressure))};
+}
+
 export function sample(tool, points) {
   const [x, y] = points[0];
   const {width, height} = canvas;
@@ -58,9 +62,17 @@ export function sample(tool, points) {
   // for the whole batch, including the segment from the preceding batch.
   const start = previous || {x, y};
   let minX = start.x, maxX = start.x, minY = start.y, maxY = start.y;
-  for (const [px, py] of points) {
-    const point = {x: px, y: py};
-    spacing = strokeSegment(ctx, previous, point, tip, spacing);
+  for (const [px, py, pressure = 1] of points) {
+    const point = {x: px, y: py, pressure};
+    const last = previous?.pressure ?? pressure;
+    if (tool === 'Pencil' || (pressure === 1 && last === 1)) {
+      spacing = strokeSegment(ctx, previous, point, tip, spacing);
+    } else {
+      // A stationary tip can widen without travelling another dab spacing.
+      const grow = previous && previous.x === px && previous.y === py && pressure > last;
+      spacing = strokeSegmentPressure(ctx, grow ? null : previous, point, spacing,
+                                      last, pressure, pressureTip);
+    }
     previous = point;
     minX = Math.min(minX, px);
     maxX = Math.max(maxX, px);

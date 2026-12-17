@@ -117,7 +117,12 @@ def add_help_menu(window):
     def shortcuts():
         keys = [("Brush", "B"), ("Pencil", "P"), ("Eraser", "E"), ("Fill", "G"),
                 ("Eyedropper", "I"), ("Undo", "Ctrl+Z"), ("Redo", "Ctrl+Y"),
-                ("Save", "Ctrl+S"), ("Import art", "Ctrl+I")]
+                ("Save", "Ctrl+S"), ("Import art", "Ctrl+I"), ("Export art", "Ctrl+Shift+E"),
+                ("Move", "V"), ("Rectangular marquee", "M"), ("Lasso", "L"),
+                ("Free Transform", "Ctrl+T"), ("Apply / Cancel transform", "Enter / Esc"),
+                ("Select all / Deselect", "Ctrl+A / Ctrl+D"), ("Invert selection", "Ctrl+Shift+I"),
+                ("Copy / Cut / Paste", "Ctrl+C / X / V"), ("Copy merged", "Ctrl+Shift+C"),
+                ("Duplicate selection to layer", "Ctrl+J"), ("Nudge by 1 / 10 pixels", "← / Shift+←")]
         if hasattr(window, "step_frame"):
             keys += [("Play", "Ctrl+Space"), ("Previous frame", "Ctrl+←"), ("Next frame", "Ctrl+→")]
         QMessageBox.information(window, tr("Keyboard shortcuts"),

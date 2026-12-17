@@ -59,6 +59,19 @@ public sealed class SkeletalEditSession
         return true;
     }
 
+    public int DuplicateArtwork(string component, int layer, byte[] png)
+    {
+        var part = Rig.Component(component);
+        part.Geometry.ValidatePng(png);
+        if (!Rig.FitsBudget(part, part.Geometry, 1))
+            throw new InvalidDataException(AppLanguage.Get("Canvas is too large."));
+        var original = part.Layers;
+        var updated = original.ToList();
+        updated.Insert(layer + 1, new PaintLayer($"{original[layer].Name} {original.Count + 1}", png, true));
+        Record(new Operation(() => part.Layers = original, () => part.Layers = updated));
+        return layer + 1;
+    }
+
     public bool SetScale(string name, double scale, bool moveJoints = false)
     {
         var part = Rig.Component(name);
@@ -171,9 +184,15 @@ public sealed class SkeletalEditSession
             var g = part.Geometry;
             root["scales"]![part.Name] = part.Scale;
             root["geometry"]![part.Name] = new JsonArray(g.Width, g.Height, g.PivotX, g.PivotY, g.Bend);
-            var layers = root["layers"]![part.Name]!;
+            var layers = root["layers"]![part.Name]!.AsArray();
             for (var i = 0; i < part.Layers.Count; i++)
-                layers[i]!["image"] = Convert.ToBase64String(part.Layers[i].Png);
+            {
+                var layer = part.Layers[i];
+                if (i == layers.Count) layers.Add(new JsonObject());
+                layers[i]!["image"] = Convert.ToBase64String(layer.Png);
+                layers[i]!["name"] = layer.Name;
+                layers[i]!["visible"] = layer.Visible;
+            }
         }
         foreach (var (name, point) in Rig.JointPositions)
             root["attachments"]![name] = new JsonArray((int)point.X, (int)point.Y);

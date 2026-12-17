@@ -4,4 +4,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Core/Deskpet.Core.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Studio/PaintPixels.cs" Link="PaintPixels.cs" />
+  </ItemGroup>
 </Project>

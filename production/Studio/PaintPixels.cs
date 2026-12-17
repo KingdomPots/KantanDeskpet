@@ -1,12 +1,27 @@
 using System.Numerics;
+#if WINDOWS
 using Windows.UI;
+#else
+using System.Drawing; // The portable checks exercise this same pixel engine.
+#endif
 
 namespace Deskpet.Studio;
 
-internal enum PaintTool { Brush, Pencil, Eraser, Fill, Eyedropper }
+internal enum PaintTool { Brush, Pencil, Eraser, Fill, Eyedropper, Move, Marquee, Lasso }
+
+internal static class PenTip
+{
+    public static PaintTool Tool(PaintTool selected, bool inverted) =>
+        inverted && selected is PaintTool.Brush or PaintTool.Pencil ? PaintTool.Eraser : selected;
+
+    public static float Diameter(float size, PaintTool tool, float pressure) =>
+        tool is PaintTool.Brush or PaintTool.Eraser && float.IsFinite(pressure)
+            ? size * (.25f + .75f * Math.Clamp(pressure, 0, 1)) : size;
+}
 
 internal sealed class PaintPixels
 {
+    public bool[]? Mask { get; set; }
     private readonly byte[] pixels;
     private readonly int width, height;
     private int left, top, right, bottom;
@@ -41,7 +56,7 @@ internal sealed class PaintPixels
         return Color.FromArgb((byte)alpha, Channel(2), Channel(1), Channel(0));
     }
 
-    public void Stroke(Vector2 from, Vector2 to, float diameter, float hardness, PaintTool tool, Color colour)
+    public void Stroke(Vector2 from, Vector2 to, float startDiameter, float endDiameter, float hardness, PaintTool tool, Color colour)
     {
         bool pencil = tool == PaintTool.Pencil;
         if (pencil)
@@ -49,21 +64,26 @@ internal sealed class PaintPixels
             from = new Vector2(MathF.Floor(from.X) + 0.5f, MathF.Floor(from.Y) + 0.5f);
             to = new Vector2(MathF.Floor(to.X) + 0.5f, MathF.Floor(to.Y) + 0.5f);
         }
-        float radius = Math.Max(0.5f, diameter / 2);
+        float startRadius = Math.Max(0.5f, startDiameter / 2);
+        float endRadius = Math.Max(0.5f, endDiameter / 2);
+        float radius = Math.Max(startRadius, endRadius);
         var delta = to - from;
         float lengthSquared = delta.LengthSquared();
         int x0 = Math.Max(0, (int)MathF.Floor(Math.Min(from.X, to.X) - radius - 1));
         int y0 = Math.Max(0, (int)MathF.Floor(Math.Min(from.Y, to.Y) - radius - 1));
         int x1 = Math.Min(width, (int)MathF.Ceiling(Math.Max(from.X, to.X) + radius + 1));
         int y1 = Math.Min(height, (int)MathF.Ceiling(Math.Max(from.Y, to.Y) + radius + 1));
-        float feather = Math.Max(0.75f, radius * (1 - hardness));
+
         for (int y = y0; y < y1; y++)
         for (int x = x0; x < x1; x++)
         {
             var relative = new Vector2(x + 0.5f, y + 0.5f) - from;
-            float along = lengthSquared == 0 ? 0 : Math.Clamp(Vector2.Dot(relative, delta) / lengthSquared, 0, 1);
+            float along = lengthSquared == 0 ? 1 : Math.Clamp(Vector2.Dot(relative, delta) / lengthSquared, 0, 1);
             float distance = (relative - delta * along).Length();
-            float coverage = pencil ? (distance <= radius ? 1 : 0) : Math.Clamp((radius + 0.375f - distance) / feather, 0, 1);
+            // Interpolate between samples so a firm finish cannot widen the start.
+            float localRadius = startRadius + (endRadius - startRadius) * along;
+            float feather = Math.Max(0.75f, localRadius * (1 - hardness));
+            float coverage = pencil ? (distance <= localRadius ? 1 : 0) : Math.Clamp((localRadius + 0.375f - distance) / feather, 0, 1);
             if (coverage > 0)
                 Blend(x, y, colour, coverage, tool == PaintTool.Eraser);
         }
@@ -87,7 +107,7 @@ internal sealed class PaintPixels
 
         void Visit(int nextX, int nextY)
         {
-            if (!Contains(nextX, nextY)) return;
+            if (!Contains(nextX, nextY) || Mask?[nextY * width + nextX] == false) return;
             var pixel = pixels.AsSpan(Offset(nextX, nextY), 4);
             if (!pixel.SequenceEqual(match)) return;
             replacement.CopyTo(pixel);
@@ -99,6 +119,7 @@ internal sealed class PaintPixels
     private void Blend(int x, int y, Color colour, float coverage, bool erase)
     {
         int i = Offset(x, y);
+        if (Mask?[y * width + x] == false) return;
         float alpha = erase ? coverage : colour.A / 255f * coverage;
         float keep = 1 - alpha;
         pixels[i] = (byte)MathF.Round(pixels[i] * keep + (erase ? 0 : colour.B * alpha));

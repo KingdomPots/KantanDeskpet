@@ -1,6 +1,9 @@
 using System.Numerics;
 using System.Text.Json.Nodes;
 using Deskpet.Core;
+using Deskpet.Studio;
+
+CheckPen();
 
 Require(AppLanguage.Choices.Contains("zh_TW"));
 Require(AppLanguage.About("WinUI").Contains("Kingdom Pots"));
@@ -84,6 +87,18 @@ try
     var edit = new SkeletalEditSession(skeletal);
     var original = edit.Image("Right arm", 1);
     var paint = edit.Image("Right arm", 0);
+    var duplicate = new SkeletalEditSession(PetDocument.Open(Path.Combine(fixtures, "skeletal.deskpet")));
+    int priorCount = duplicate.Rig.Component("Right arm").Layers.Count;
+    Require(duplicate.DuplicateArtwork("Right arm", 0, paint) == 1);
+    Require(duplicate.Image("Right arm", 2).SequenceEqual(original));
+    duplicate.Undo();
+    Require(!duplicate.IsDirty && duplicate.Rig.Component("Right arm").Layers.Count == priorCount);
+    duplicate.Redo();
+    var duplicatePath = Path.Combine(folder.FullName, "duplicate.deskpet");
+    duplicate.SaveCopy(duplicatePath);
+    var layers = PetDocument.Open(duplicatePath).Rig!.Component("Right arm").Layers;
+    Require(layers.Count == priorCount + 1 && layers[1].Visible && layers[1].Png.SequenceEqual(paint));
+    Require(layers[2].Png.SequenceEqual(original));
     Require(edit.ReplaceImage("Right arm", 1, paint) && edit.IsDirty);
     edit.Undo();
     Require(!edit.IsDirty && edit.Image("Right arm", 1).SequenceEqual(original));
@@ -219,4 +234,34 @@ static void CheckSizing(string fixtures, string folder)
     Require(reopened.Geometry == source.Geometry && !reopened.Layers[2].Visible);
     Require(reopened.Layers[2].Png.SequenceEqual(images[2]));
     Console.WriteLine("Canvas geometry, limb bands, scale, preview, history and sizing persistence passed.");
+}
+
+
+static void CheckPen()
+{
+    Require(PenTip.Tool(PaintTool.Brush, true) == PaintTool.Eraser);
+    Require(PenTip.Tool(PaintTool.Pencil, true) == PaintTool.Eraser);
+    Require(PenTip.Tool(PaintTool.Move, true) == PaintTool.Move);
+    Require(PenTip.Tool(PaintTool.Lasso, true) == PaintTool.Lasso);
+    Require(PenTip.Diameter(24, PaintTool.Pencil, .1f) == 24);
+    foreach (var (width,height) in new[] { (240,240), (78,74) })
+    foreach (var tool in new[] { PaintTool.Brush, PaintTool.Eraser })
+    {
+        var data = new byte[width*height*4];
+        if (tool == PaintTool.Eraser) Array.Fill(data,(byte)255);
+        var surface = new PaintPixels(data,width,height);
+        var light = PenTip.Diameter(24,tool,0);
+        var firm = PenTip.Diameter(24,tool,1);
+        Require(light == 6 && firm == 24 && PenTip.Diameter(24,tool,.5f) == 15);
+        bool Changed(int x,int y) => tool == PaintTool.Brush ? surface.Sample(x,y).A > 0 : surface.Sample(x,y).A < 255;
+        surface.Stroke(new(15.5f,25.5f),new(60.5f,25.5f),light,firm,1,tool,System.Drawing.Color.White);
+        Require(Changed(15,25) && !Changed(15,31) && Changed(60,34));
+        Require(Enumerable.Range(15,46).All(x => Changed(x,25)));
+        Require(surface.TakeChanges() != null && surface.TakeChanges() == null);
+        surface.Mask = new bool[width*height];
+        surface.Mask[50*width+30] = true;
+        surface.Stroke(new(30,50),new(30,50),firm,firm,1,tool,System.Drawing.Color.White);
+        Require(Changed(30,50) && !Changed(31,50));
+    }
+    Console.WriteLine("Brush and eraser pressure, interpolation, selection and inverted pen checks passed.");
 }

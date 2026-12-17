@@ -12,7 +12,7 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
     <ProjectReference Include="../Core/Deskpet.Core.csproj" />
-    <Content Include="../../icons/lucide/brush.svg;../../icons/lucide/pencil.svg;../../icons/lucide/eraser.svg;../../icons/lucide/paint-bucket.svg;../../icons/lucide/pipette.svg;../../icons/lucide/LICENSE"
+    <Content Include="../../icons/lucide/brush.svg;../../icons/lucide/move.svg;../../icons/lucide/marquee.svg;../../icons/lucide/lasso.svg;../../icons/lucide/transform.svg;../../icons/lucide/art-out.svg;../../icons/lucide/image-plus.svg;../../icons/lucide/pencil.svg;../../icons/lucide/eraser.svg;../../icons/lucide/paint-bucket.svg;../../icons/lucide/pipette.svg;../../icons/lucide/LICENSE"
              Link="icons/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../fixtures/hand-drawn.deskpet;../fixtures/skeletal.deskpet"
              Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

@@ -117,7 +117,25 @@ Skeletal opens in an A-pose. Drag a shoulder or hip to move its attachment, or d
 
 Double-click a component to open its **Paint** window. It shows the component at rest with its own canvas, paint tools, and layer stack. Switching components selects the top visible paint layer when available. Add, rename, reorder, hide, or remove layers. All visible layers composite into the rig preview. Painting, layer operations, and attachment changes share the project’s undo history.
 
-Imports fit inside the active frame or component and initially appear in the centre. Drag to place the image and release to commit. Pixels outside the drawing surface are clipped. Undo and redo cover strokes, imports, 2D action and frame edits, proportions, and saved keyframe changes. An Auto Key drag is one edit. History keeps up to 100 edits per open project.
+### Drawing tablets
+
+In 2D and Skeletal Paint, tip pressure varies Brush and Eraser diameter from 25% to 100% of **Size**, with a one-pixel minimum. Pencil and mouse strokes keep their selected size. Flip a supported pen over while using Brush or Pencil to erase temporarily. Use the pen tip to drag selections and transform handles. Hovering leaves the artwork untouched.
+
+Run `python -B test_pen.py` for Qt tablet regressions and dispatch-to-pixel timings. These exclude driver and display latency. On an idle Windows x64 desktop with English controls and default docking, run `pwsh -NoProfile -STA -File tools/test_packaged_artwork.ps1 -FromSource -Pen` for Windows synthetic pen tests. Omit `-FromSource` for packaged Deskpet or replace it with `-Native` for packaged Studio. Use `-PackageRoot` to point to the parent of the installed application folders. Windows synthetic input here carries pressure but drops the inverted-tip flag. Check that gesture with a physical pen. Keep the test windows in front.
+
+### Select, move and transform
+
+Use **M** for a rectangular marquee or **L** for a freehand lasso. Shift adds to the selection and Alt subtracts. **Ctrl+A** selects the canvas, **Ctrl+Shift+I** inverts the selection, and **Ctrl+D** deselects. Brush, pencil, eraser, fill and Delete respect the selected area. In component Paint, Ctrl-click a Qt layer thumbnail or use Studio’s Select opaque pixels button to select painted pixels.
+
+Choose **V** and drag to move the selected pixels or all the current artwork. Hold Shift to constrain movement to one axis or Alt to move a copy. Arrow keys nudge by one pixel, or ten with Shift.
+
+**Ctrl+T** opens Free Transform. Drag a corner to scale proportionally, a side to stretch, the centre pivot to reposition it, or outside the box to rotate. Shift toggles the aspect lock or snaps rotation to 15° increments. Alt scales from the centre. Right-click for flips and rotations. Use nearest neighbour for crisp pixels or smooth interpolation for illustrations. Press Enter to apply or Escape to cancel. The canvas, joints, proportions and animation stay in place.
+
+**Ctrl+I** imports artwork fitted to the canvas. **Ctrl+V** pastes an image from the clipboard. Position the preview before applying it. Use **Ctrl+C** to copy, **Ctrl+Shift+C** to copy merged, **Ctrl+X** to cut or **Ctrl+J** to duplicate to a new skeletal paint layer. A 2D frame has a single drawing surface.
+
+**Ctrl+Shift+E** exports PNG artwork. Choose a frame, layer, visible layers or a cropped selection where available. Leave trimming off to preserve canvas margins. Exporting leaves project history unchanged.
+
+Undo and redo cover strokes, imports, 2D action and frame edits, proportions, and saved keyframe changes. An Auto Key drag is one edit. History keeps up to 100 edits per open project.
 
 ## First comparison
 
