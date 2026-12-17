@@ -1,0 +1,178 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "name": "Kitten",
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "points": [
+        {
+          "anchor": [0.88, 6.88],
+          "in": [0.88, 6.88],
+          "out": [0.88, 4.24]
+        },
+        {
+          "anchor": [1.6, 1.12],
+          "in": [0.59, 0.76],
+          "out": [2.03, 1]
+        },
+        {
+          "anchor": [4.91, 3.76],
+          "in": [4.33, 3.28],
+          "out": [6.64, 3.4]
+        },
+        {
+          "anchor": [10.09, 3.76],
+          "in": [8.36, 3.4],
+          "out": [10.67, 3.28]
+        },
+        {
+          "anchor": [13.4, 1.12],
+          "in": [12.97, 1],
+          "out": [14.41, 0.76]
+        },
+        {
+          "anchor": [14.12, 6.88],
+          "in": [14.12, 4.24],
+          "out": [16.14, 11.44]
+        },
+        {
+          "anchor": [7.5, 13],
+          "in": [12.4, 13],
+          "out": [2.6, 13]
+        },
+        {
+          "anchor": [0.88, 7],
+          "in": [-1.14, 11.44],
+          "out": [0.88, 7]
+        }
+      ],
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "path",
+      "name": "Happy eye",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [3.37, 8.68],
+        [4.62, 7.24],
+        [5.87, 8.68]
+      ],
+      "stroke": "#232939",
+      "strokeWidth": 1.6,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Happy eye",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [9.13, 8.68],
+        [10.38, 7.24],
+        [11.63, 8.68]
+      ],
+      "stroke": "#232939",
+      "strokeWidth": 1.6,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Launch",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [4, 16],
+        [3, 19]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Launch",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [9, 16],
+        [8, 19]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Ground",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [1.5, 22],
+        [11, 22]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Up",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [19, 19],
+        [19, 6]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.4,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Arrow",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [15.6, 9.5],
+        [19, 5.6],
+        [22.5, 9.5]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.3,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    }
+  ]
+}

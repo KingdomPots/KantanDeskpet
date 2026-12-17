@@ -1,0 +1,70 @@
+Head	Голова	头部	頭部	頭
+Hair	Волосы	头发	頭髮	髪
+Body	Туловище	躯干	軀幹	胴体
+Right arm	Правая рука	右臂	右臂	右腕
+Left arm	Левая рука	左臂	左臂	左腕
+Right leg	Правая нога	右腿	右腿	右脚
+Left leg	Левая нога	左腿	左腿	左脚
+Edit artwork	Править рисунок	编辑图像	編輯圖片	画像を編集
+Proportion	Пропорции	比例	比例	比率
+Attachment X	Крепление X	连接点 X	連接點 X	接続点 X
+Attachment Y	Крепление Y	连接点 Y	連接點 Y	接続点 Y
+Upper bone angle	Угол верхней кости	上段骨骼角度	上段骨骼角度	上側のボーンの角度
+Lower bone angle	Угол нижней кости	下段骨骼角度	下段骨骼角度	下側のボーンの角度
+Upper bone	Верхняя кость	上段骨骼	上段骨骼	上側のボーン
+Lower bone	Нижняя кость	下段骨骼	下段骨骼	下側のボーン
+Reset component	Сбросить компонент	重置组件	重設元件	パーツをリセット
+Reset limb pose	Сбросить позу конечности	重置肢体姿势	重設肢體姿勢	手足のポーズをリセット
+Reset full A-pose	Вернуть A-позу	恢复完整 A 姿势	還原完整 A 姿勢	全身を A ポーズに戻す
+Restore all joint positions, angles and proportions	Восстановить положение суставов, углы и пропорции	恢复所有关节位置、角度和比例	還原所有關節位置、角度和比例	すべての関節の位置・角度・比率を元に戻す
+{w} × {h} px · Layers: {n}	{w} × {h} пкс · Слоёв: {n}	{w} × {h} 像素 · 图层：{n}	{w} × {h} 像素 · 圖層：{n}	{w} × {h} px · レイヤー数：{n}
+Length	Длина	长度	長度	長さ
+Scale	Масштаб	缩放	縮放	拡大率
+Size and position follow Head.	Размер и положение зависят от головы.	大小和位置跟随头部。	大小和位置跟隨頭部。	頭のサイズと位置に追従します。
+Select a limb to adjust its attachment to the body.	Выберите конечность, чтобы изменить точку крепления к туловищу.	选择肢体以调整与躯干的连接点。	選取肢體以調整與軀幹的連接點。	手足を選択して胴体への接続位置を調整します。
+Shoulder	Плечо	肩部	肩部	肩
+Hip	Бедро	髋部	髖部	股関節
+Animation pose	Поза в анимации	动画姿势	動畫姿勢	アニメーションポーズ
+Rest pose	Исходная поза	初始姿势	初始姿勢	初期ポーズ
+Animation	Анимация	动画	動畫	アニメーション
+Select animation	Выбрать анимацию	选择动画	選擇動畫	アニメーションを選択
+Add action	Добавить действие	添加动作	新增動作	アクションを追加
+Duplicate action	Копировать действие	复制动作	複製動作	アクションを複製
+Rename action	Переименовать действие	重命名动作	重新命名動作	アクション名を変更
+Remove action	Удалить действие	删除动作	刪除動作	アクションを削除
+Action name	Название действия	动作名称	動作名稱	アクション名
+An action already uses that name.	Действие с таким именем уже есть.	该动作名称已被使用。	此動作名稱已被使用。	そのアクション名はすでに使われています。
+{name} copy	{name} (копия)	{name} 副本	{name} 副本	{name} のコピー
+Remove {name}? Assigned states will use their defaults.	Удалить «{name}»? Связанные состояния вернутся к исходным действиям.	删除“{name}”吗？关联的状态将使用默认动作。	要刪除「{name}」嗎？相關狀態將使用預設動作。	「{name}」を削除しますか？割り当てた状態は既定の動作に戻ります。
+ frames	 кадр.	 帧	 格	 フレーム
+12 fps	12 к/с	12 帧/秒	12 格/秒	12 fps
+Action length at 12 fps	Длина действия при 12 кадрах/с	动作长度（每秒 12 帧）	動作長度（每秒 12 格）	アクションの長さ（12 fps）
+Delete later keys before shortening the clip past them	Перед сокращением удалите ключевые кадры за новой границей	缩短动画前，请先删除超出新长度的关键帧	縮短動畫前，請先刪除超出新長度的關鍵格	短縮するには新しい終端より後のキーを削除してください
+Loop	Цикл	循环	循環	ループ
+Loop playback	Повторять воспроизведение	循环播放	循環播放	ループ再生
+Previous frame	Предыдущий кадр	上一帧	上一格	前のフレーム
+Next frame	Следующий кадр	下一帧	下一格	次のフレーム
+Add frame	Добавить кадр	添加帧	新增影格	フレームを追加
+Duplicate frame	Копировать кадр	复制帧	複製影格	フレームを複製
+Remove frame	Удалить кадр	删除帧	刪除影格	フレームを削除
+Remove this frame?	Удалить этот кадр?	删除此帧吗？	要刪除此影格嗎？	このフレームを削除しますか？
+ × 200 ms	 × 200 мс	 × 200 毫秒	 × 200 毫秒	 × 200 ミリ秒
+Hold 	Длит. 	停留 	停留 	保持 
+Frame hold in 200 millisecond ticks	Длительность кадра с шагом 200 мс	帧停留时间以 200 毫秒为单位	影格停留時間以 200 毫秒為單位	フレームの保持時間（200 ミリ秒単位）
+How long this drawing stays on screen at 5 fps	Время показа рисунка при 5 кадрах/с	每秒 5 帧时此图像的显示时长	每秒 5 格時此圖片的顯示時間	5 fps でこの絵を表示する時間
+Animation frames	Кадры анимации	动画帧	動畫影格	アニメーションフレーム
+Frame	Кадр	帧	影格	フレーム
+Frame {i}/{n}    ·    {duration:g} s	Кадр {i}/{n}    ·    {duration:g} с	帧 {i}/{n}    ·    {duration:g} 秒	影格 {i}/{n}    ·    {duration:g} 秒	フレーム {i}/{n}    ·    {duration:g} 秒
+Frame {i}, {duration}	Кадр {i}, {duration}	第 {i} 帧，{duration}	第 {i} 格，{duration}	フレーム {i}、{duration}
+{n} ms	{n} мс	{n} 毫秒	{n} 毫秒	{n} ミリ秒
+{n:g} s	{n:g} с	{n:g} 秒	{n:g} 秒	{n:g} 秒
+Edit animation pose	Править позу	编辑动画姿势	編輯動畫姿勢	ポーズ編集
+Auto Key	Автоключ	自动关键帧	自動關鍵格	自動キー
+Set key	Задать ключ	设置关键帧	設定關鍵格	キーを設定
+Delete key	Удалить ключ	删除关键帧	刪除關鍵格	キーを削除
+Reset frame pose	Сбросить позу кадра	重置帧姿势	重設影格姿勢	フレームのポーズをリセット
+Jump to a saved keyframe	Перейти к сохранённому ключевому кадру	跳转到已保存的关键帧	跳至已儲存的關鍵格	保存済みのキーフレームに移動
+Key {frame}	Ключ {frame}	关键帧 {frame}	關鍵格 {frame}	キー {frame}
+{action}   /   Frame {i}	{action}   /   Кадр {i}	{action}   /   第 {i} 帧	{action}   /   第 {i} 格	{action}   /   フレーム {i}
+{action}   /   Pose   ·   {part}	{action}   /   Поза   ·   {part}	{action}   /   姿势   ·   {part}	{action}   /   姿勢   ·   {part}	{action}   /   ポーズ   ·   {part}
+Playing	Воспроизведение	播放中	播放中	再生中

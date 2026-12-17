@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Core/Deskpet.Core.csproj" />
+  <Project Path="Studio/Deskpet.Studio.csproj" />
+  <Project Path="Player/Deskpet.Player.csproj" />
+  <Project Path="Checks/Deskpet.Checks.csproj" />
+</Solution>

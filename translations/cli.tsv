@@ -1,0 +1,32 @@
+Open Kantan Deskpet or inspect a saved pet.	Открыть Kantan Deskpet или проверить сохранённого питомца.	打开 简单桌宠 或检查已保存的宠物。	開啟 簡單桌寵 或檢查已儲存的寵物。	簡単デスクペットを開くか、保存したペットを確認します。
+Set the interface language.	Выбрать язык интерфейса.	设置界面语言。	設定介面語言。	インターフェース言語を設定します。
+Open a saved pet directly in its editor.	Открыть сохранённого питомца прямо в редакторе.	直接在编辑器中打开已保存的宠物。	直接在編輯器中開啟已儲存的寵物。	保存したペットをエディターで直接開きます。
+Check a saved pet file.	Проверить файл питомца.	检查已保存的宠物文件。	檢查已儲存的寵物檔案。	保存したペットのファイルを検証します。
+Show saved pet details.	Показать сведения о питомце.	显示宠物详情。	顯示寵物詳細資訊。	保存したペットの詳細を表示します。
+Path to a .deskpet file.	Путь к файлу .deskpet.	.deskpet 文件路径。	.deskpet 檔案路徑。	.deskpetファイルのパス。
+Print machine-readable JSON.	Вывести данные в формате JSON.	输出机器可读的 JSON。	輸出機器可讀的 JSON。	機械可読なJSONを出力します。
+2D, Skeletal, or a .deskpet file.	2D, Skeletal или файл .deskpet.	2D、Skeletal 或 .deskpet 文件。	2D、Skeletal 或 .deskpet 檔案。	2D、Skeletal、または.deskpetファイル。
+File not found: {path}	Файл не найден: {path}	找不到文件：{path}	找不到檔案：{path}	ファイルが見つかりません: {path}
+Permission denied: {path}	Доступ запрещён: {path}	没有权限访问：{path}	沒有權限存取：{path}	アクセスが拒否されました: {path}
+Could not read file: {path}	Не удалось прочитать файл: {path}	无法读取文件：{path}	無法讀取檔案：{path}	ファイルを読み込めません: {path}
+Invalid Deskpet project file.	Недопустимый файл проекта Deskpet.	Deskpet 项目文件无效。	Deskpet 專案檔案無效。	Deskpetプロジェクトファイルが無効です。
+Valid Deskpet project: {path}	Файл проекта Deskpet проверен: {path}	Deskpet 项目文件有效：{path}	Deskpet 專案檔案有效：{path}	Deskpetプロジェクトは有効です: {path}
+File: {path}	Файл: {path}	文件：{path}	檔案：{path}	ファイル: {path}
+Type: {mode}	Тип: {mode}	类型：{mode}	類型：{mode}	種類: {mode}
+Actions: {actions}	Действия: {actions}	动作：{actions}	動作：{actions}	アクション: {actions}
+Open pet	Открыть питомца	打开宠物	開啟寵物	ペットを開く
+Could not open {name}.	Не удалось открыть {name}.	无法打开 {name}。	無法開啟 {name}。	{name}を開けません。
+Unsupported Deskpet project version.	Неподдерживаемая версия проекта Deskpet.	不支持的 Deskpet 项目版本。	不支援的 Deskpet 專案版本。	未対応のDeskpetプロジェクトバージョンです。
+Unknown Deskpet project type.	Неизвестный тип проекта Deskpet.	未知的 Deskpet 项目类型。	未知的 Deskpet 專案類型。	Deskpetプロジェクトの種類が不明です。
+Choose a project for Kantan Deskpet 	Выберите проект для Kantan Deskpet 	请选择 简单桌宠 项目 	請選擇 簡單桌寵 專案 	簡単デスクペット のプロジェクトを選択してください 
+Invalid ground contact point.	Недопустимая точка опоры.	地面接触点无效。	地面接觸點無效。	地面接触点が無効です。
+Unexpected drawing dimensions	Неожиданные размеры рисунка	绘图尺寸不正确	繪圖尺寸不正確	画像の寸法が想定外です
+Missing actions or frames	Отсутствуют действия или кадры	缺少动作或帧	缺少動作或影格	アクションまたはフレームがありません
+Invalid frame hold	Недопустимое время удержания кадра	帧停留时间无效	影格停留時間無效	フレーム保持時間が無効です
+A component needs at least one paint layer	Для компонента нужен хотя бы один слой	组件至少需要一个绘画图层	元件至少需要一個繪圖圖層	コンポーネントには少なくとも1つのレイヤーが必要です
+Invalid proportion	Недопустимый размер	比例无效	比例無效	比率が無効です
+Invalid limb attachment	Недопустимое соединение конечности	肢体连接点无效	肢體連接點無效	手足の接続位置が無効です
+Invalid joint rotation	Недопустимый поворот сустава	关节旋转无效	關節旋轉無效	関節の回転が無効です
+Invalid animation length	Недопустимая длина анимации	动画长度无效	動畫長度無效	アニメーションの長さが無効です
+Invalid keyframe position	Недопустимая позиция ключевого кадра	关键帧位置无效	關鍵影格位置無效	キーフレーム位置が無効です
+Missing Idle action	Отсутствует действие Idle	缺少 Idle 动作	缺少 Idle 動作	Idleアクションがありません

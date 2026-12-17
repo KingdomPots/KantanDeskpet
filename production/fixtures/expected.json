@@ -1,0 +1,138 @@
+{
+  "hand-drawn": {
+    "mode": "2D",
+    "ground": [
+      118,
+      180
+    ],
+    "rules": {
+      "Idle": "Idle",
+      "Sleep": "Sleep",
+      "Wake up": "Wake up",
+      "Active": "Active",
+      "Typing paused": null,
+      "Carried": null,
+      "Falling": null,
+      "Landing": null,
+      "Walking": "Wave",
+      "Hopping": null,
+      "Climbing": null,
+      "Inspecting icon": null
+    },
+    "holds": {
+      "Idle": [
+        1
+      ],
+      "Wave": [
+        2,
+        4
+      ],
+      "Sleep": [
+        1
+      ],
+      "Wake up": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "Active": [
+        1,
+        1
+      ]
+    },
+    "wavePose6": null,
+    "rgbaSha256": {
+      "idle": "cdb7fca7323fd3266ffe19c200a7bd75c09996911a28cb944bc2b85dfee9d2ee",
+      "wave": "e6b55cf413bb3b298e2d1005f98ad63c664e2bc2ca867cec590fde907ccebf83"
+    }
+  },
+  "skeletal": {
+    "mode": "Skeletal",
+    "ground": [
+      112,
+      213
+    ],
+    "rules": {
+      "Idle": "Idle",
+      "Sleep": "Sleep",
+      "Wake up": "Wake up",
+      "Active": "Active",
+      "Typing paused": null,
+      "Carried": null,
+      "Falling": null,
+      "Landing": null,
+      "Walking": null,
+      "Hopping": "Wave",
+      "Climbing": null,
+      "Inspecting icon": null
+    },
+    "holds": {},
+    "wavePose6": {
+      "Left leg": [
+        10.0,
+        0.0
+      ],
+      "Right leg": [
+        -10.0,
+        0.0
+      ],
+      "Left arm": [
+        28.0,
+        0.0
+      ],
+      "Right arm": [
+        -54.0,
+        -105.0
+      ]
+    },
+    "rgbaSha256": {
+      "idle": "5ceb8769b6140d9c56598b4edb6242ece4a1fde794bea80ff1799d7f640e0824",
+      "wave": "34a6f65e35995270420970021456261d30cfbf439ec2a4a195345c64da1ac7e3"
+    }
+  },
+  "sized": {
+    "mode": "Skeletal",
+    "ground": [
+      112,
+      213
+    ],
+    "rules": {
+      "Idle": "Idle",
+      "Sleep": "Sleep",
+      "Wake up": "Wake up",
+      "Active": "Active",
+      "Typing paused": null,
+      "Carried": null,
+      "Falling": null,
+      "Landing": null,
+      "Walking": null,
+      "Hopping": "Wave",
+      "Climbing": null,
+      "Inspecting icon": null
+    },
+    "holds": {},
+    "wavePose6": {
+      "Left leg": [
+        10.0,
+        0.0
+      ],
+      "Right leg": [
+        -10.0,
+        0.0
+      ],
+      "Left arm": [
+        28.0,
+        0.0
+      ],
+      "Right arm": [
+        -54.0,
+        -105.0
+      ]
+    },
+    "rgbaSha256": {
+      "idle": "5e7129fd40f7c0110fc0d68503d74f0ae7e8ac55ee4590c5e5405e8322d25bfa",
+      "wave": "28d48b986d63e7fc5c987620866f736b022208847cb45c202c0e31ec9c687ca4"
+    }
+  }
+}

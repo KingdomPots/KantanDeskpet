@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="24" height="24">
+  <path d="M 12.5 2 L 12.5 22" fill="none" stroke="#83e6cd" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 21 2 L 21 22" fill="none" stroke="#83e6cd" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 12.5 5 L 21 5" fill="none" stroke="#83e6cd" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 12.5 11.8 L 21 11.8" fill="none" stroke="#83e6cd" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 12.5 18.6 L 21 18.6" fill="none" stroke="#83e6cd" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round"/>
+  <path transform="matrix(1.00000 0.00000 0.00000 1.00000 7.000 14.000)" d="M -7 -3.5 C -7 -5.71 -5.21 -7.5 -3 -7.5 L 3 -7.5 C 5.21 -7.5 7 -5.71 7 -3.5 L 7 3.5 C 7 5.71 5.21 7.5 3 7.5 L -3 7.5 C -5.21 7.5 -7 5.71 -7 3.5 Z" fill="#232939"/>
+  <path d="M 0.54 12.88 C 0.54 10.24 0.27 6.76 1.21 7.12 C 1.62 7 3.78 9.28 4.32 9.76 C 5.94 9.4 7.56 9.4 9.18 9.76 C 9.72 9.28 11.88 7 12.29 7.12 C 13.23 6.76 12.96 10.24 12.96 12.88 C 14.85 17.44 11.34 19 6.75 19 C 2.16 19 -1.35 17.44 0.54 13 Z" fill="#fff2d4"/>
+  <path transform="matrix(1.00000 0.00000 0.00000 1.00000 4.050 14.080)" d="M -0.82 -0.32 C -0.82 -0.78 -0.46 -1.15 0 -1.15 L 0 -1.15 C 0.46 -1.15 0.82 -0.78 0.82 -0.32 L 0.82 0.32 C 0.82 0.78 0.46 1.15 0 1.15 L 0 1.15 C -0.46 1.15 -0.82 0.78 -0.82 0.32 Z" fill="#232939"/>
+  <path transform="matrix(1.00000 0.00000 0.00000 1.00000 9.450 14.080)" d="M -0.82 -0.32 C -0.82 -0.78 -0.46 -1.15 0 -1.15 L 0 -1.15 C 0.46 -1.15 0.82 -0.78 0.82 -0.32 L 0.82 0.32 C 0.82 0.78 0.46 1.15 0 1.15 L 0 1.15 C -0.46 1.15 -0.82 0.78 -0.82 0.32 Z" fill="#232939"/>
+</svg>

@@ -1,0 +1,57 @@
+Deskpet Companion	Компаньон Deskpet	桌宠伴侣	桌寵夥伴	デスクペットの相棒
+Chat	Чат	聊天	聊天	チャット
+Message your pet	Напишите питомцу	给桌宠发消息	傳送訊息給桌寵	ペットにメッセージ
+Send	Отправить	发送	傳送	送信
+Send message (Enter)	Отправить сообщение (Enter)	发送消息（Enter）	傳送訊息（Enter）	メッセージを送信（Enter）
+Read reply	Прочитать ответ	朗读回复	朗讀回覆	返信を読み上げる
+New chat	Новый чат	新对话	新對話	新しいチャット
+API settings	Настройки API	API 设置	API 設定	API 設定
+API setup required.	Требуется настройка API.	需要设置 API。	需要設定 API。	API の設定が必要です。
+API connection	Подключение API	API 连接	API 連線	API 接続
+API URL	URL API	API 地址	API 網址	API URL
+https://provider.example/v1	https://provider.example/v1	https://provider.example/v1	https://provider.example/v1	https://provider.example/v1
+Model	Модель	模型	模型	モデル
+Provider model ID	Идентификатор модели провайдера	服务商模型 ID	服務商模型 ID	プロバイダーのモデル ID
+Session only	Только на время сеанса	仅限本次会话	僅限本次工作階段	セッション中のみ
+Enter the API key for this provider. Local servers may accept a blank key.	Введите ключ API этого провайдера. Локальные серверы могут принимать пустой ключ.	输入此服务商的 API 密钥。本地服务器可能允许留空。	輸入此服務商的 API 金鑰。本機伺服器可能允許留白。	このプロバイダーの API キーを入力します。ローカルサーバーでは空欄でもかまいません。
+Provider base URL. Use HTTPS for remote providers or HTTP for localhost.	Базовый URL провайдера. Для удалённых серверов используйте HTTPS, для localhost — HTTP.	服务商基础 URL。远程服务商请使用 HTTPS，本机地址可使用 HTTP。	服務商基本網址。遠端服務商請使用 HTTPS，本機位址可使用 HTTP。	プロバイダーのベース URL。リモートには HTTPS、localhost には HTTP を使用します。
+Enter the exact model ID from your provider.	Введите точный идентификатор модели у провайдера.	输入服务商提供的准确模型 ID。	輸入服務商提供的確切模型 ID。	プロバイダーの正確なモデル ID を入力します。
+API key	Ключ API	API 密钥	API 金鑰	API キー
+Preferences	Предпочтения	偏好设置	偏好設定	設定
+Address me as	Как ко мне обращаться	Как к вам обращаться	如何稱呼我	呼び方
+Name or nickname	Имя или прозвище	姓名或昵称	姓名或暱稱	名前またはニックネーム
+Pet personality	Характер питомца	桌宠个性	桌寵個性	ペットの性格
+Friendly, concise, encouraging	Дружелюбный, краткий, ободряющий	友好、简洁、积极鼓励	友善、簡潔、鼓勵人心	親しみやすく、簡潔で、前向き
+Spelling language	Язык проверки орфографии	拼写检查语言	拼字檢查語言	スペルチェックの言語
+Voice	Голос	语音	語音	音声
+Read chat replies aloud	Читать ответы вслух	朗读聊天回复	朗讀聊天回覆	チャットの返信を読み上げる
+Test voice	Проверить голос	测试语音	測試語音	音声をテスト
+Stop speech	Остановить речь	Остановить озвучивание	停止朗讀	読み上げを停止
+Hi, {name}.	Привет, {name}.	嗨，{name}。	嗨，{name}。	こんにちは、{name}さん。
+Hi there.	Привет!	你好！	你好！	こんにちは！
+A system voice is unavailable.	Системный голос недоступен.	系统语音不可用。	系統語音無法使用。	システム音声を利用できません。
+Check API URL and model.	Проверьте URL API и модель.	请检查 API 地址和模型。	請檢查 API 網址和模型。	API URL とモデルを確認してください。
+Waiting for {host}…	Ожидание ответа от {host}…	正在等待 {host}…	正在等候 {host}…	{host} からの応答を待っています…
+The API took too long to respond.	API не ответил вовремя.	API 响应超时。	API 回應逾時。	API の応答がタイムアウトしました。
+The API returned HTTP {code}. Check the URL, model, and key.	API вернул HTTP {code}. Проверьте URL, модель и ключ.	API 返回 HTTP {code}。请检查地址、模型和密钥。	API 傳回 HTTP {code}。請檢查網址、模型和金鑰。	API が HTTP {code} を返しました。URL、モデル、キーを確認してください。
+Could not reach the API. Check the endpoint and connection.	Не удалось связаться с API. Проверьте адрес и подключение.	无法连接 API。请检查端点和网络连接。	無法連線至 API。請檢查端點和網路連線。	API に接続できません。エンドポイントと接続を確認してください。
+The API did not return a text chat reply.	API не вернул текстовый ответ.	API 未返回文本聊天回复。	API 未傳回文字聊天回覆。	API がテキスト形式の返信を返しませんでした。
+You\n{user}\n\nPet\n{reply}\n	Вы\n{user}\n\nПитомец\n{reply}\n	你\n{user}\n\n桌宠\n{reply}\n	你\n{user}\n\n桌寵\n{reply}\n	あなた\n{user}\n\nペット\n{reply}\n
+Reply received.	Ответ получен.	已收到回复。	已收到回覆。	返信を受信しました。
+Windows spelling service error ({code}).	Ошибка службы проверки орфографии Windows ({code}).	Windows 拼写检查服务错误（{code}）。	Windows 拼字檢查服務錯誤（{code}）。	Windows スペルチェックサービスのエラー（{code}）。
+Windows spelling is unavailable.	Проверка орфографии Windows недоступна.	Windows 拼写检查不可用。	Windows 拼字檢查無法使用。	Windows スペルチェックを利用できません。
+Windows spelling is unavailable for {language}.	Проверка орфографии Windows недоступна для языка {language}.	Windows 拼写检查不支持语言 {language}。	Windows 拼字檢查不支援語言 {language}。	Windows スペルチェックは言語 {language} では利用できません。
+Typing preview unavailable	Предварительный просмотр набора недоступен	无法使用输入预览	無法使用輸入預覽	入力プレビューを利用できません
+Spelling · {suggestion}	Орфография · {suggestion}	拼写建议 · {suggestion}	拼字建議 · {suggestion}	スペル · {suggestion}
+Check spelling	Проверьте написание	检查拼写	檢查拼字	スペルを確認
+My Pets	Мои питомцы	我的桌宠	我的桌寵	マイペット
+New 2D	Новый 2D	新建 2D	新增 2D	2D を新規作成
+New Skeletal	Новый скелетный	新建骨骼模型	新增骨架模型	スケルトンを新規作成
+Open file…	Открыть файл…	打开文件…	開啟檔案…	ファイルを開く…
+Add a copy…	Добавить копию…	添加副本…	新增副本…	コピーを追加…
+Run	Запустить	运行	執行	実行
+Library folder…	Папка библиотеки…	图库文件夹…	資料庫資料夾…	ライブラリフォルダー…
+Recovered	Восстановлено	已恢复	已復原	復元済み
+{name}\n{mode}\n{path}	{name}\n{mode}\n{path}	{name}\n{mode}\n{path}	{name}\n{mode}\n{path}	{name}\n{mode}\n{path}
+Add a copy	Добавить копию	添加副本	新增副本	コピーを追加
+Choose library folder	Выберите папку библиотеки	选择图库文件夹	選擇資料庫資料夾	ライブラリフォルダーを選択

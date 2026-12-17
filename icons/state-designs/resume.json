@@ -1,0 +1,137 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "name": "Kitten",
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "points": [
+        {
+          "anchor": [3.26, 15.35],
+          "in": [3.26, 15.35],
+          "out": [3.26, 12.05]
+        },
+        {
+          "anchor": [4.21, 8.15],
+          "in": [2.88, 7.7],
+          "out": [4.78, 8]
+        },
+        {
+          "anchor": [8.58, 11.45],
+          "in": [7.82, 10.85],
+          "out": [10.86, 11]
+        },
+        {
+          "anchor": [15.42, 11.45],
+          "in": [13.14, 11],
+          "out": [16.18, 10.85]
+        },
+        {
+          "anchor": [19.79, 8.15],
+          "in": [19.22, 8],
+          "out": [21.12, 7.7]
+        },
+        {
+          "anchor": [20.74, 15.35],
+          "in": [20.74, 12.05],
+          "out": [23.4, 21.05]
+        },
+        {
+          "anchor": [12, 23],
+          "in": [18.46, 23],
+          "out": [5.54, 23]
+        },
+        {
+          "anchor": [3.26, 15.5],
+          "in": [0.6, 21.05],
+          "out": [3.26, 15.5]
+        }
+      ],
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 8.2,
+      "y": 16.85,
+      "width": 2.261,
+      "height": 2.79,
+      "radius": 1.2,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 15.8,
+      "y": 16.85,
+      "width": 2.261,
+      "height": 2.79,
+      "radius": 1.2,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Nose",
+      "x": 12,
+      "y": 18.8,
+      "width": 2.1,
+      "height": 1.55,
+      "radius": 0.75,
+      "fill": "#232939"
+    },
+    {
+      "type": "path",
+      "name": "Alert",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [12, 1.5],
+        [12, 5]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.4,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Alert left",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [4, 2.5],
+        [6.3, 5.2]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.3,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Alert right",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [20, 2.5],
+        [17.7, 5.2]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.3,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    }
+  ]
+}

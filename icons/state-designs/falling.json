@@ -1,0 +1,145 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "name": "Kitten",
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "points": [
+        {
+          "anchor": [0.88, 15.37],
+          "in": [0.88, 15.37],
+          "out": [0.88, 12.51]
+        },
+        {
+          "anchor": [1.6, 9.13],
+          "in": [0.59, 8.74],
+          "out": [2.03, 9]
+        },
+        {
+          "anchor": [4.91, 11.99],
+          "in": [4.33, 11.47],
+          "out": [6.64, 11.6]
+        },
+        {
+          "anchor": [10.09, 11.99],
+          "in": [8.36, 11.6],
+          "out": [10.67, 11.47]
+        },
+        {
+          "anchor": [13.4, 9.13],
+          "in": [12.97, 9],
+          "out": [14.41, 8.74]
+        },
+        {
+          "anchor": [14.12, 15.37],
+          "in": [14.12, 12.51],
+          "out": [16.14, 20.31]
+        },
+        {
+          "anchor": [7.5, 22],
+          "in": [12.4, 22],
+          "out": [2.6, 22]
+        },
+        {
+          "anchor": [0.88, 15.5],
+          "in": [-1.14, 20.31],
+          "out": [0.88, 15.5]
+        }
+      ],
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 4.62,
+      "y": 16.67,
+      "width": 1.7136,
+      "height": 2.418,
+      "radius": 1.2,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 10.38,
+      "y": 16.67,
+      "width": 1.7136,
+      "height": 2.418,
+      "radius": 1.2,
+      "fill": "#232939"
+    },
+    {
+      "type": "path",
+      "name": "Speed",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [4, 3],
+        [4, 6]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Speed",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [9, 1],
+        [9, 6.5]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Down",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [19, 4],
+        [19, 18]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.4,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Arrow",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [15.6, 14.5],
+        [19, 18.4],
+        [22.5, 14.5]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.3,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    }
+  ]
+}

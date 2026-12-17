@@ -1,0 +1,87 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "type": "rectangle",
+      "name": "Paw pad",
+      "x": 6.3,
+      "y": 19.1,
+      "width": 9,
+      "height": 6,
+      "radius": 3,
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Toe",
+      "x": 2.4,
+      "y": 15.7,
+      "width": 3.2,
+      "height": 4,
+      "radius": 1.6,
+      "fill": "#83E6CD"
+    },
+    {
+      "type": "rectangle",
+      "name": "Toe",
+      "x": 6.3,
+      "y": 14.2,
+      "width": 3.2,
+      "height": 4,
+      "radius": 1.6,
+      "fill": "#83E6CD"
+    },
+    {
+      "type": "rectangle",
+      "name": "Toe",
+      "x": 10.2,
+      "y": 15.7,
+      "width": 3.2,
+      "height": 4,
+      "radius": 1.6,
+      "fill": "#83E6CD"
+    },
+    {
+      "type": "rectangle",
+      "name": "Paw pad",
+      "x": 17.7,
+      "y": 8.7,
+      "width": 9,
+      "height": 6,
+      "radius": 3,
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Toe",
+      "x": 13.799999999999999,
+      "y": 5.3,
+      "width": 3.2,
+      "height": 4,
+      "radius": 1.6,
+      "fill": "#83E6CD"
+    },
+    {
+      "type": "rectangle",
+      "name": "Toe",
+      "x": 17.7,
+      "y": 3.8,
+      "width": 3.2,
+      "height": 4,
+      "radius": 1.6,
+      "fill": "#83E6CD"
+    },
+    {
+      "type": "rectangle",
+      "name": "Toe",
+      "x": 21.599999999999998,
+      "y": 5.3,
+      "width": 3.2,
+      "height": 4,
+      "radius": 1.6,
+      "fill": "#83E6CD"
+    }
+  ]
+}

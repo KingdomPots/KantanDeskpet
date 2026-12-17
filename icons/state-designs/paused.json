@@ -1,0 +1,147 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "type": "rectangle",
+      "name": "Keyboard",
+      "x": 12,
+      "y": 15.5,
+      "width": 22,
+      "height": 13,
+      "radius": 3,
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 4.6,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 8.3,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 12,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 15.7,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 19.4,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 4.6,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 8.3,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 12,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 15.7,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 19.4,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Space",
+      "x": 12,
+      "y": 19,
+      "width": 11,
+      "height": 1.8,
+      "radius": 0.7,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Pause",
+      "x": 9,
+      "y": 4,
+      "width": 3.6,
+      "height": 7,
+      "radius": 1,
+      "fill": "#83E6CD"
+    },
+    {
+      "type": "rectangle",
+      "name": "Pause",
+      "x": 15,
+      "y": 4,
+      "width": 3.6,
+      "height": 7,
+      "radius": 1,
+      "fill": "#83E6CD"
+    }
+  ]
+}

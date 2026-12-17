@@ -1,0 +1,96 @@
+File	Файл	文件	檔案	ファイル
+Edit	Правка	编辑	編輯	編集
+Panels	Панели	面板	面板	パネル
+Behaviour	Поведение	行为	行為	動作
+Settings	Настройки	设置	設定	設定
+Help	Справка	帮助	說明	ヘルプ
+Language	Язык	语言	語言	言語
+System default	Язык системы	跟随系统	跟隨系統	システムの既定
+About	О программе	关于	關於	このアプリについて
+Keyboard shortcuts	Сочетания клавиш	快捷键	快速鍵	キーボードショートカット
+Third-party notices	Сторонние компоненты и лицензии	第三方声明	第三方聲明	サードパーティのライセンス
+Version {version}	Версия {version}	版本 {version}	版本 {version}	バージョン {version}
+Draw, rig and animate interactive desktop pets with frame-by-frame or skeletal animation.	Рисуйте интерактивных питомцев для рабочего стола, настраивайте скелет и создавайте покадровую или скелетную анимацию.	绘制互动桌宠、绑定骨骼，并制作逐帧动画或骨骼动画。	繪製互動桌寵、綁定骨架，並製作逐格動畫或骨架動畫。	デスクトップペットを描いて骨格を設定し、コマ送りやボーンアニメーションで動かせます。
+Produced by {producer}	Производитель — {producer}	制作方：{producer}	製作方：{producer}	制作：{producer}
+AI-assisted development	ИИ-помощник при разработке	AI 辅助开发	AI 輔助開發	開発支援 AI
+Application and interface	Приложение и интерфейс	应用与界面	應用程式與介面	アプリと UI
+Painting	Рисование	绘画	繪圖	描画
+Image processing	Обработка изображений	图像处理	影像處理	画像処理
+Interface icons	Значки интерфейса	界面图标	介面圖示	UI アイコン
+Windows integration	Интеграция с Windows	Windows 集成	Windows 整合	Windows 連携
+Packaging	Сборка и установка	打包	封裝	パッケージ作成
+Show version.	Показать версию.	显示版本。	顯示版本。	バージョンを表示します。
+Show help.	Показать справку.	显示帮助。	顯示說明。	ヘルプを表示します。
+Invalid arguments or language. Use --help.	Неверные аргументы или язык. См. --help.	参数或语言无效。请使用 --help。	引數或語言無效。請使用 --help。	引数または言語が無効です。--help を参照してください。
+2D	2D	2D	2D	2D
+Skeletal	Скелетная анимация	骨骼动画	骨架動畫	ボーンアニメーション
+Open	Открыть	打开	開啟	開く
+Open…	Открыть…	打开…	開啟…	開く…
+Save	Сохранить	保存	儲存	保存
+Save as…	Сохранить как…	另存为…	另存新檔…	名前を付けて保存…
+Import art…	Импорт рисунка…	导入图像…	匯入圖片…	画像を読み込む…
+Import art	Импорт рисунка	导入图像	匯入圖片	画像を読み込む
+Undo	Отменить	撤销	復原	元に戻す
+Redo	Повторить	重做	重做	やり直す
+Undo (Ctrl+Z)	Отменить (Ctrl+Z)	撤销 (Ctrl+Z)	復原 (Ctrl+Z)	元に戻す (Ctrl+Z)
+Redo (Ctrl+Y)	Повторить (Ctrl+Y)	重做 (Ctrl+Y)	重做 (Ctrl+Y)	やり直す (Ctrl+Y)
+Open project (Ctrl+O)	Открыть проект (Ctrl+O)	打开项目 (Ctrl+O)	開啟專案 (Ctrl+O)	プロジェクトを開く (Ctrl+O)
+Save project (Ctrl+S)	Сохранить проект (Ctrl+S)	保存项目 (Ctrl+S)	儲存專案 (Ctrl+S)	プロジェクトを保存 (Ctrl+S)
+Import art (Ctrl+I)	Импорт рисунка (Ctrl+I)	导入图像 (Ctrl+I)	匯入圖片 (Ctrl+I)	画像を読み込む (Ctrl+I)
+Play	Пуск	播放	播放	再生
+Stop	Стоп	停止	停止	停止
+Preview the selected action	Просмотреть выбранное действие	预览所选动作	預覽選取的動作	選択したアクションをプレビュー
+Stop animation preview	Остановить просмотр анимации	停止动画预览	停止動畫預覽	プレビューを停止
+Desktop pet	На рабочий стол	桌宠模式	桌寵模式	デスクトップに表示
+Show the pet on your desktop	Показать питомца на рабочем столе	在桌面上显示宠物	在桌面上顯示寵物	ペットをデスクトップに表示
+Reset panel layout	Сбросить расположение панелей	重置面板布局	重設面板配置	パネル配置をリセット
+Close panel	Закрыть панель	关闭面板	關閉面板	パネルを閉じる
+Pin panel	Закрепить панель	固定面板	固定面板	パネルを固定
+Unpin panel	Открепить панель	取消固定面板	取消固定面板	パネルの固定を解除
+Float or dock panel	Отделить или пристыковать панель	浮动或停靠面板	浮動或停駐面板	パネルの分離・ドッキング
+Paint layers	Слои	绘图图层	繪圖圖層	描画レイヤー
+Paint tools	Инструменты	绘图工具	繪圖工具	描画ツール
+Colour palette	Палитра	调色板	調色盤	カラーパレット
+Components	Компоненты	组件	元件	パーツ
+Inspector	Инспектор	属性检查器	屬性檢視器	インスペクター
+Animation timeline	Шкала анимации	动画时间轴	動畫時間軸	アニメーションタイムライン
+Timeline	Шкала времени	时间轴	時間軸	タイムライン
+Paint	Рисование	绘图	繪圖	描画
+Base	Основа	基础图层	基礎圖層	ベース
+Paint {n}	Слой {n}	绘图 {n}	繪圖 {n}	描画 {n}
+Add layer	Добавить слой	添加图层	新增圖層	レイヤーを追加
+Rename layer	Переименовать слой	重命名图层	重新命名圖層	レイヤー名を変更
+Remove layer	Удалить слой	删除图层	刪除圖層	レイヤーを削除
+Raise layer	Слой выше	上移图层	上移圖層	レイヤーを上へ
+Lower layer	Слой ниже	下移图层	下移圖層	レイヤーを下へ
+Layer name	Имя слоя	图层名称	圖層名稱	レイヤー名
+Drag imported art into position	Перетащите рисунок в нужное место	拖动导入的图像以定位	拖曳匯入的圖片以定位	読み込んだ画像をドラッグして配置
+Show this layer to paint on it	Чтобы рисовать, сделайте слой видимым	显示此图层后才能绘制	顯示此圖層後才能繪製	描画するにはレイヤーを表示してください
+{name} · {w} × {h} px	{name} · {w} × {h} пкс	{name} · {w} × {h} 像素	{name} · {w} × {h} 像素	{name} · {w} × {h} px
+Brush	Кисть	画笔	筆刷	ブラシ
+Pencil	Карандаш	铅笔	鉛筆	鉛筆
+Eraser	Ластик	橡皮擦	橡皮擦	消しゴム
+Fill	Заливка	填充	填滿	塗りつぶし
+Eyedropper	Пипетка	吸管	滴管	スポイト
+Size	Размер	大小	大小	サイズ
+Hardness	Жёсткость	硬度	硬度	硬さ
+Use colour {c}	Выбрать цвет {c}	使用颜色 {c}	使用顏色 {c}	色 {c} を使用
+ px	 пкс	 像素	 像素	 px
+The painting surface stopped responding.	Холст не отвечает.	画布已停止响应。	畫布已停止回應。	キャンバスが応答しません。
+Open project	Открыть проект	打开项目	開啟專案	プロジェクトを開く
+Save project	Сохранить проект	保存项目	儲存專案	プロジェクトを保存
+Deskpet project (*.deskpet)	Проект Deskpet (*.deskpet)	桌宠项目 (*.deskpet)	桌寵專案 (*.deskpet)	デスクペットのプロジェクト (*.deskpet)
+Images (*.png *.jpg *.jpeg *.webp *.bmp)	Изображения (*.png *.jpg *.jpeg *.webp *.bmp)	图像 (*.png *.jpg *.jpeg *.webp *.bmp)	圖片 (*.png *.jpg *.jpeg *.webp *.bmp)	画像 (*.png *.jpg *.jpeg *.webp *.bmp)
+Save a copy	Сохранить копию	保存副本	儲存副本	コピーを保存
+Choose a different filename to keep both versions.	Выберите другое имя файла, чтобы сохранить обе версии.	请选择其他文件名以保留两个版本。	請選擇其他檔名以保留兩個版本。	両方を残すには別のファイル名を指定してください。
+Project changed on disk	Проект изменён на диске	磁盘上的项目已更改	磁碟上的專案已變更	ディスク上のプロジェクトが変更されました
+The file changed outside this editor. Save your edits as a separate pet?	Файл изменён вне редактора. Сохранить правки как отдельного питомца?	文件已在编辑器外更改。要将编辑内容另存为新宠物吗？	檔案已在編輯器外變更。要將編輯內容另存為新寵物嗎？	別のアプリでファイルが変更されました。別のペットとして保存しますか？
+Could not write the recovery copy.	Не удалось сохранить резервную копию.	无法写入恢复副本。	無法寫入復原副本。	復元用コピーを保存できませんでした。
+Unsaved changes	Несохранённые изменения	未保存的更改	未儲存的變更	未保存の変更
+Save your edits before continuing?	Сохранить изменения перед продолжением?	继续前保存更改吗？	繼續前要儲存變更嗎？	続ける前に変更を保存しますか？
+Brush (B)	Кисть (B)	画笔 (B)	筆刷 (B)	ブラシ (B)
+Pencil (P)	Карандаш (P)	铅笔 (P)	鉛筆 (P)	鉛筆 (P)
+Eraser (E)	Ластик (E)	橡皮擦 (E)	橡皮擦 (E)	消しゴム (E)
+Fill (G)	Заливка (G)	填充 (G)	填滿 (G)	塗りつぶし (G)
+Eyedropper (I)	Пипетка (I)	吸管 (I)	滴管 (I)	スポイト (I)
+Drag left or right to adjust. Hold Shift for finer control.	Перетаскивайте влево или вправо для настройки. Для точной настройки удерживайте Shift.	左右拖动进行调整。按住 Shift 可微调。	左右拖曳進行調整。按住 Shift 可微調。	左右にドラッグして調整します。Shift キーを押しながらドラッグすると微調整できます。

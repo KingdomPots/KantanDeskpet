@@ -1,0 +1,178 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "type": "rectangle",
+      "name": "Keyboard",
+      "x": 12,
+      "y": 15.5,
+      "width": 22,
+      "height": 13,
+      "radius": 3,
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 4.6,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 8.3,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 12,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 15.7,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 19.4,
+      "y": 12.6,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 4.6,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 8.3,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 12,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 15.7,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Key",
+      "x": 19.4,
+      "y": 15.7,
+      "width": 2.25,
+      "height": 1.95,
+      "radius": 0.45,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Space",
+      "x": 12,
+      "y": 19,
+      "width": 11,
+      "height": 1.8,
+      "radius": 0.7,
+      "fill": "#232939"
+    },
+    {
+      "type": "path",
+      "name": "Tap",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [12, 1.4],
+        [12, 5.8]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.5,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Tap",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [4.5, 3],
+        [6.6, 6]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.4,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Tap",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [19.5, 3],
+        [17.4, 6]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.4,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    }
+  ]
+}

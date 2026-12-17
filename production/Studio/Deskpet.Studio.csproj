@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../../icons/Deskpet.ico</ApplicationIcon>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
+    <ProjectReference Include="../Core/Deskpet.Core.csproj" />
+    <Content Include="../../icons/lucide/brush.svg;../../icons/lucide/pencil.svg;../../icons/lucide/eraser.svg;../../icons/lucide/paint-bucket.svg;../../icons/lucide/pipette.svg;../../icons/lucide/LICENSE"
+             Link="icons/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../fixtures/hand-drawn.deskpet;../fixtures/skeletal.deskpet"
+             Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyUnpackagedResources" AfterTargets="Publish">
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pri" DestinationFiles="$(TargetDir)resources.pri"
+          SkipUnchangedFiles="true" Condition="Exists('$(TargetDir)$(TargetName).pri')" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pri" DestinationFiles="$(PublishDir)resources.pri"
+          SkipUnchangedFiles="true" Condition="'$(PublishDir)' != '' and Exists('$(TargetDir)$(TargetName).pri')" />
+  </Target>
+</Project>

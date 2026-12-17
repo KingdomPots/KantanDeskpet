@@ -1,0 +1,20 @@
+name: Production Windows build
+
+on:
+  push:
+    paths: ['production/**', '.github/workflows/production-windows.yml']
+  pull_request:
+    paths: ['production/**', '.github/workflows/production-windows.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check compatibility and publish
+        shell: pwsh
+        run: ./production/Build.ps1

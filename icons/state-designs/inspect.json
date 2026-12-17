@@ -1,0 +1,133 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "name": "Kitten",
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "points": [
+        {
+          "anchor": [0.56, 6.88],
+          "in": [0.56, 6.88],
+          "out": [0.56, 4.24]
+        },
+        {
+          "anchor": [1.26, 1.12],
+          "in": [0.28, 0.76],
+          "out": [1.68, 1]
+        },
+        {
+          "anchor": [4.48, 3.76],
+          "in": [3.92, 3.28],
+          "out": [6.16, 3.4]
+        },
+        {
+          "anchor": [9.52, 3.76],
+          "in": [7.84, 3.4],
+          "out": [10.08, 3.28]
+        },
+        {
+          "anchor": [12.74, 1.12],
+          "in": [12.32, 1],
+          "out": [13.72, 0.76]
+        },
+        {
+          "anchor": [13.44, 6.88],
+          "in": [13.44, 4.24],
+          "out": [15.4, 11.44]
+        },
+        {
+          "anchor": [7, 13],
+          "in": [11.76, 13],
+          "out": [2.24, 13]
+        },
+        {
+          "anchor": [0.56, 7],
+          "in": [-1.4, 11.44],
+          "out": [0.56, 7]
+        }
+      ],
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 4.2,
+      "y": 8.08,
+      "width": 1.666,
+      "height": 2.3,
+      "radius": 1.2,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 9.8,
+      "y": 8.08,
+      "width": 1.666,
+      "height": 2.3,
+      "radius": 1.2,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Rim",
+      "x": 15,
+      "y": 14,
+      "width": 15,
+      "height": 15,
+      "radius": 7.5,
+      "fill": "#232939"
+    },
+    {
+      "type": "path",
+      "name": "Handle",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [18.5, 17.5],
+        [22.3, 21.5]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 3.5,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "rectangle",
+      "name": "Lens",
+      "x": 15,
+      "y": 14,
+      "width": 12.6,
+      "height": 12.6,
+      "radius": 6.3,
+      "fill": "#83E6CD"
+    },
+    {
+      "type": "rectangle",
+      "name": "Glass",
+      "x": 15,
+      "y": 14,
+      "width": 8,
+      "height": 8,
+      "radius": 4,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Desktop icon",
+      "x": 15,
+      "y": 14,
+      "width": 4,
+      "height": 4,
+      "radius": 1,
+      "fill": "#FFF2D4"
+    }
+  ]
+}

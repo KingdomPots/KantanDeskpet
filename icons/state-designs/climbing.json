@@ -1,0 +1,171 @@
+{
+  "width": 24,
+  "height": 24,
+  "background": "transparent",
+  "layers": [
+    {
+      "type": "path",
+      "name": "Ladder rail",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [12.5, 2],
+        [12.5, 22]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Ladder rail",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [21, 2],
+        [21, 22]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2.2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Rung",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [12.5, 5],
+        [21, 5]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Rung",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [12.5, 11.8],
+        [21, 11.8]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "path",
+      "name": "Rung",
+      "x": 0,
+      "y": 0,
+      "closed": false,
+      "points": [
+        [12.5, 18.6],
+        [21, 18.6]
+      ],
+      "stroke": "#83E6CD",
+      "strokeWidth": 2,
+      "strokeCap": "round",
+      "strokeJoin": "round",
+      "strokePosition": "center",
+      "fill": "none"
+    },
+    {
+      "type": "rectangle",
+      "name": "Edge",
+      "x": 7,
+      "y": 14,
+      "width": 14,
+      "height": 15,
+      "radius": 4,
+      "fill": "#232939"
+    },
+    {
+      "name": "Kitten",
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "points": [
+        {
+          "anchor": [0.54, 12.88],
+          "in": [0.54, 12.88],
+          "out": [0.54, 10.24]
+        },
+        {
+          "anchor": [1.21, 7.12],
+          "in": [0.27, 6.76],
+          "out": [1.62, 7]
+        },
+        {
+          "anchor": [4.32, 9.76],
+          "in": [3.78, 9.28],
+          "out": [5.94, 9.4]
+        },
+        {
+          "anchor": [9.18, 9.76],
+          "in": [7.56, 9.4],
+          "out": [9.72, 9.28]
+        },
+        {
+          "anchor": [12.29, 7.12],
+          "in": [11.88, 7],
+          "out": [13.23, 6.76]
+        },
+        {
+          "anchor": [12.96, 12.88],
+          "in": [12.96, 10.24],
+          "out": [14.85, 17.44]
+        },
+        {
+          "anchor": [6.75, 19],
+          "in": [11.34, 19],
+          "out": [2.16, 19]
+        },
+        {
+          "anchor": [0.54, 13],
+          "in": [-1.35, 17.44],
+          "out": [0.54, 13]
+        }
+      ],
+      "fill": "#FFF2D4"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 4.05,
+      "y": 14.08,
+      "width": 1.65,
+      "height": 2.3,
+      "radius": 1.2,
+      "fill": "#232939"
+    },
+    {
+      "type": "rectangle",
+      "name": "Eye",
+      "x": 9.45,
+      "y": 14.08,
+      "width": 1.65,
+      "height": 2.3,
+      "radius": 1.2,
+      "fill": "#232939"
+    }
+  ]
+}

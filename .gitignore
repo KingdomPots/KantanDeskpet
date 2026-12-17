@@ -1,0 +1,7 @@
+/build/
+/dist/
+__pycache__/
+.pytest_cache/
+/production/**/bin/
+/production/**/obj/
+/production/artifacts/
