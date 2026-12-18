@@ -211,7 +211,7 @@ class TypingPreview(QObject):
     def show_text(self, generation, text, word):
         if generation != self.generation or not self.pet.isVisible():
             return
-        if not text.strip():
+        if self.pet.chat_bubble.isVisible() or not text.strip():
             self.clear()
             return
         if word:
@@ -235,7 +235,7 @@ class TypingPreview(QObject):
         self.expiry.start(2200)
 
     def show_unavailable(self, generation):
-        if generation == self.generation and self.pet.isVisible():
+        if generation == self.generation and self.pet.isVisible() and not self.pet.chat_bubble.isVisible():
             self.unavailable_visible = True
             self.bubble.setText(tr("Typing preview unavailable"))
             self.bubble.adjustSize()

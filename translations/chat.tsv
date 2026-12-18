@@ -1,0 +1,50 @@
+AI enabled	ИИ включён	AI 已启用	AI 已啟用	AI 有効
+AI sends recent chat, names and personality to this endpoint. Testing sends only a greeting. Keys stay in memory.	ИИ отправляет недавние сообщения, имена и характер на этот сервер. Для проверки отправляется только приветствие. Ключи хранятся в памяти.	AI 会将近期聊天、名字和性格发送到此地址。测试仅发送问候语。密钥只保存在内存中。	AI 會將近期聊天、名字和個性傳送到此位址。測試僅傳送問候語。金鑰只保存在記憶體中。	最近の会話、名前、性格を送信します。テストでは挨拶のみ送信します。キーはメモリ内にのみ保持されます。
+API key (session only)	Ключ API (на сеанс)	API 密钥（仅本次会话）	API 金鑰（僅本次工作階段）	API キー（今回のみ）
+Cancelled	Отменено	已取消	已取消	キャンセルしました
+Chat settings	Настройки чата	聊天设置	聊天設定	チャット設定
+Connection failed.	Сбой подключения.	连接失败。	連線失敗。	接続できませんでした。
+Connection successful.	Подключено.	连接成功。	連線成功。	接続しました。
+Enable AI conversation	Включить чат с ИИ	启用 AI 聊天	啟用 AI 聊天	AI チャットを有効にする
+Endpoint	Адрес API	接口地址	端點	接続先
+Enter an API key.	Введите ключ API.	请输入 API 密钥。	請輸入 API 金鑰。	API キーを入力してください。
+Give me a name with /name Mochi, or just say hello!	Дай мне имя командой /name Моти или просто поздоровайся!	输入 /name 麻糬 给我取名，或直接打个招呼吧！	輸入 /name 麻糬 幫我取名，或直接打個招呼吧！	「/name モチ」で名前をつけるか、挨拶してね！
+More	Ещё	更多	更多	その他
+Offline	Без сети	离线	離線	オフライン
+Pet chat	Чат с питомцем	宠物聊天	寵物聊天	ペットとチャット
+Pet menu	Меню питомца	宠物菜单	寵物選單	ペットメニュー
+Please choose a nickname under 60 characters.	Выберите имя короче 60 символов.	请输入少于 60 个字符的名字。	請輸入少於 60 個字元的名字。	名前は60文字未満にしてください。
+Provider unavailable. Using an offline reply.	Сервис недоступен. Отвечаю без сети.	服务不可用，改用离线回复。	服務無法使用，改用離線回覆。	接続できないためオフラインで応答します。
+Reply provider	Сервис ответов	对话服务	對話服務	チャットサービス
+Selecting a provider sends the pet nickname, your preferred name, personality and recent chat to its endpoint when you send a message. Credentials and chat history are kept in this session only.	При отправке сообщения сервис получает имена, характер и недавнюю переписку. Ключ и история хранятся только в этом сеансе.	发送消息时会向所选服务发送名字、性格和近期聊天。密钥与聊天记录仅限本次会话。	傳送訊息時會向所選服務傳送名字、個性和近期聊天。金鑰與聊天記錄僅限本次工作階段。	送信時に名前、性格と最近のチャットを選択したサービスに送ります。キーと履歴は今回のみ保持します。
+Speak replies	Читать ответы	朗读回复	朗讀回覆	返信を読み上げる
+Test connection	Проверить связь	测试连接	測試連線	接続テスト
+Waiting for reply…	Жду ответа…	等待回复…	等待回覆…	返信を待っています…
+Windows voice is unavailable.	Голос Windows недоступен.	Windows 语音不可用。	Windows 語音無法使用。	Windows 音声が使えません。
+Pet name	Имя питомца	宠物名字	寵物名稱	ペットの名前
+Personality	Характер	性格	個性	性格
+Volume	Громкость	音量	音量	音量
+Speech rate	Скорость речи	语速	語速	話す速さ
+Friendly	Дружелюбный	友好	友善	フレンドリー
+Playful	Игривый	调皮	調皮	いたずら好き
+Calm	Спокойный	沉稳	沉穩	穏やか
+Shy	Застенчивый	害羞	害羞	恥ずかしがり屋
+Sleepy	Сонный	贪睡	愛睏	眠たがり
+Energetic	Энергичный	活泼	活潑	元気
+Tsundere	Цундэрэ	傲娇	傲嬌	ツンデレ
+You	Вы	你	你	あなた
+Pet	Питомец	宠物	寵物	ペット
+Local reply	Локальный ответ	本地回复	本機回覆	ローカル応答
+Please keep messages under 8,000 characters.	Сообщение не должно превышать 8 000 символов.	消息最多 8,000 个字符。	訊息最多 8,000 個字元。	8,000文字以内で入力してください。
+Open chat	Открыть чат	打开聊天	開啟聊天	チャットを開く
+Close chat	Закрыть чат	关闭聊天	關閉聊天	チャットを閉じる
+Open Studio	Открыть студию	打开工作室	開啟工作室	スタジオを開く
+Animations	Анимации	动画	動畫	アニメーション
+Expand chat	Развернуть чат	展开聊天	展開聊天	チャットを広げる
+Collapse chat	Свернуть чат	收起聊天	收合聊天	チャットをたたむ
+Type a message	Введите сообщение	输入消息	輸入訊息	メッセージを入力
+Open compact chat at startup.	Открыть компактный чат при запуске.	启动时打开迷你聊天。	啟動時開啟迷你聊天。	起動時にコンパクトチャットを開きます。
+Open expanded chat at startup.	Открыть полный чат при запуске.	启动时展开聊天。	啟動時展開聊天。	起動時にチャットを広げます。
+Set the pet's starting position.	Задать начальную позицию питомца.	设置宠物初始位置。	設定寵物初始位置。	ペットの初期位置を指定します。
+Start with automatic movement off.	Отключить перемещение при запуске.	启动时关闭自动移动。	啟動時關閉自動移動。	自動移動をオフにして起動します。
+Invalid position. Use X,Y.	Задайте координаты в формате X,Y.	位置无效。请使用 X,Y。	位置無效。請使用 X,Y。	位置は X,Y で指定してください。

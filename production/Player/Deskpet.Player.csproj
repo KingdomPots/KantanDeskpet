@@ -6,4 +6,5 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Core/Deskpet.Core.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../dialogue.json" LogicalName="Deskpet.dialogue.json" /></ItemGroup>
 </Project>

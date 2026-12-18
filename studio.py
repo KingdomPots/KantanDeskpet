@@ -7,7 +7,7 @@ from artwork import Artwork
 
 from PIL import Image, ImageOps
 from PIL.ImageQt import ImageQt
-from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, QSettings, QSignalBlocker, QSize, Qt, QTimer
+from PySide6.QtCore import QPropertyAnimation, QEasingCurve, QEvent, QPoint, QPointF, QRectF, QSettings, QSignalBlocker, QSize, Qt, QTimer
 from PySide6.QtGui import QInputDevice, QPointingDevice, QPolygonF, QColor, QGuiApplication, QIcon, QPainter, QPen, QPixmap, QKeySequence, QShortcut, QUndoCommand, QUndoStack
 from PySide6.QtWidgets import (
     QBoxLayout, QButtonGroup, QCheckBox, QColorDialog, QComboBox, QDialog,
@@ -21,6 +21,8 @@ from localization import action_name, bind, on_language_change, product_name, tr
 from about import add_help_menu, add_language_menu, show_about
 from activity import Activity, PAUSED, WindowsInput
 from companion import Companion
+from chat_bubble import ChatBubble
+from pet_identity import profile_for
 from component_inspector import ComponentInspector
 from state_assignments import AssignmentDialog, StatePicker
 from workspace_docks import DockScrollArea, DockWindow
@@ -566,6 +568,9 @@ class Pet(QLabel):
         self.setFixedSize(SIZE, SIZE)
         self.move(300, 200)
         self.typing_preview = TypingPreview(self)
+        self.chat_bubble = ChatBubble(self)
+        self.reaction = None
+        self.reaction_since = 0
         self.explore = False
         self.dragging = False
         self.offset = None
@@ -586,6 +591,18 @@ class Pet(QLabel):
         if point != self.pos():
             self.move(point)
             self.typing_preview.reposition()
+
+    def jump(self):
+        if not hasattr(self, "hop"):
+            self.hop = QPropertyAnimation(self, b"pos", self)
+            self.hop.setDuration(460)
+            self.hop.setEasingCurve(QEasingCurve.InOutSine)
+        if self.hop.state() == QPropertyAnimation.Running:
+            return
+        self.hop.setStartValue(self.pos())
+        self.hop.setKeyValueAt(0.5, QPoint(self.x(), max(self.screen().availableGeometry().top(), self.y() - 48)))
+        self.hop.setEndValue(self.pos())
+        self.hop.start()
 
     def start_motion(self):
         if self.explore:
@@ -624,6 +641,9 @@ class Pet(QLabel):
             self.s.draw()
 
     def advance(self):
+        if self.s.companion and self.s.companion.isVisible():
+            self.tick_at = time.monotonic()
+            return
         if self.dragging:
             return
         now = time.monotonic()
@@ -690,7 +710,8 @@ class Pet(QLabel):
         self.motion.x += self.motion.direction * step
         return "Walking"
     def mouseDoubleClickEvent(self, event):
-        self.s.edit()
+        if event.button() == Qt.LeftButton:
+            self.s.edit()
 
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
@@ -715,36 +736,59 @@ class Pet(QLabel):
 
     def build_menu(self):
         menu = QMenu(self)
-        companion = QMenu(tr("Companion"), menu)
-        companion.setIcon(icon("message-circle"))
-        menu.addMenu(companion)
-        companion.addAction(icon("message-circle"), tr("Chat…"), self.s.show_companion)
-        companion.addAction(icon("settings-2"), tr("Settings…"), lambda: self.s.show_companion(settings=True))
-        preview = companion.addAction(icon("keyboard"), tr("Typing preview"))
-        preview.setCheckable(True)
-        preview.setChecked(self.s.typing_preview_enabled)
-        bind(preview, "setToolTip", "Show recent text edits beside the pet while you type in other apps.")
-        preview.toggled.connect(self.s.toggle_typing_preview)
-        companion.setToolTipsVisible(True)
-        movement = QMenu(tr("Movement"), menu)
-        menu.addMenu(movement)
+        chat = self.s.companion
+        if chat and chat.isVisible():
+            menu.addAction(icon("message-circle"), tr("Close chat"), chat.hide)
+        else:
+            menu.addAction(icon("message-circle"), tr("Open chat"), lambda: self.s.show_companion())
+        menu.addAction(icon("pencil"), tr("Open Studio"), self.s.edit)
+        menu.addSeparator()
+        clips = menu.addMenu(icon("play"), tr("Animations"))
+        for name in self.s.names():
+            clips.addAction(action_name(name).replace("&", "&&"), lambda checked=False, n=name: self.s.manual_pet_action(n))
+        movement = menu.addMenu(tr("Movement"))
         for label, enabled in (("Stay here", False), ("Explore", True)):
             action = movement.addAction(tr(label), lambda checked=False, enabled=enabled: self.set_explore(enabled))
             action.setCheckable(True)
             action.setChecked(self.explore == enabled)
-        menu.addAction(icon("activity"), tr("Follow desktop activity"), self.s.follow_activity)
+        follow = menu.addAction(icon("activity"), tr("Follow activity"))
+        follow.setCheckable(True)
+        follow.setChecked(self.s.activity_timer.isActive())
+        follow.triggered.connect(lambda on: self.s.follow_activity() if on else self.s.manual_pet_action(self.s.p.rules["Idle"]))
+        preview = menu.addAction(icon("keyboard"), tr("Typing preview"))
+        preview.setCheckable(True)
+        preview.setChecked(self.s.typing_preview_enabled)
+        bind(preview, "setToolTip", "Show recent text edits beside the pet while you type in other apps.")
+        preview.toggled.connect(self.s.toggle_typing_preview)
+        menu.setToolTipsVisible(True)
         menu.addSeparator()
-        for name in self.s.names():
-            menu.addAction(action_name(name).replace("&", "&&"), lambda checked=False, n=name: self.s.manual_pet_action(n))
-        menu.addSeparator()
-        menu.addAction(icon("pencil"), tr("Edit pet"), self.s.edit)
+        voice = menu.addMenu(icon("volume-2"), tr("Voice"))
+        speak = voice.addAction(tr("Speak replies"))
+        speak.setCheckable(True)
+        if chat:
+            speak.setChecked(chat.read_replies.isChecked())
+        else:
+            profile = profile_for(self.s.companion_settings, self.s.path)
+            speak.setChecked(self.s.companion_settings.value(f"profiles/{profile}/readReplies", False, type=bool))
+        speak.triggered.connect(lambda on: self.s.get_companion().read_replies.setChecked(on))
+        stop = voice.addAction(tr("Stop speech"))
+        stop.setEnabled(chat is not None)
+        if chat:
+            stop.triggered.connect(chat.stop_voice)
+        menu.addAction(icon("settings-2"), tr("Settings"), lambda: self.s.show_companion(settings=True))
         add_language_menu(menu)
+        menu.addSeparator()
         menu.addAction(tr("About"), lambda: show_about(self))
+        menu.addAction(tr("Quit pet"), self.s.quit_pet)
         return menu
 
     def contextMenuEvent(self, event):
+        self.show_menu(event.globalPos())
+        event.accept()
+
+    def show_menu(self, position):
         menu = self.build_menu()
-        menu.exec(event.globalPos())
+        menu.exec(position)
         menu.deleteLater()
 
     def keyPressEvent(self, event):
@@ -1690,7 +1734,10 @@ class Studio(DockWindow):
         elapsed = time.monotonic()-self.started
         if self.pet.isVisible():
             movement = self.p.rules.get(self.pet.motion_state)
-            if movement:
+            if self.pet.reaction in self.p.loops and not self.pet.dragging:
+                image = self.p.render(self.pet.reaction, time.monotonic() - self.pet.reaction_since, True,
+                                      loop=self.p.loops[self.pet.reaction])
+            elif movement:
                 image = self.p.render(movement, time.monotonic() - self.pet.motion_since, True,
                                       loop=self.pet.motion_state != "Landing" and self.p.loops[movement])
             else:
@@ -1888,18 +1935,26 @@ class Studio(DockWindow):
         self.painter.activateWindow()
         self.painter.canvas.setFocus()
 
-    def show_companion(self, settings=False):
-        if not self.pet.isVisible():
-            return
+    def release_companion(self):
+        if self.companion is not None:
+            self.companion.suspend()
+            self.companion.close()
+            self.companion.deleteLater()
+            self.companion = None
+
+    def get_companion(self):
         if self.companion is None:
             self.companion = Companion(self, self.companion_settings)
-        self.companion.show()
-        if settings:
-            self.companion.tabs.setCurrentWidget(self.companion.settings_page)
-        else:
-            self.companion.tabs.setCurrentIndex(0)
-        self.companion.raise_()
-        self.companion.activateWindow()
+        return self.companion
+
+    def show_companion(self, settings=False, expanded=False):
+        if self.pet.isVisible():
+            self.get_companion().open_chat(expanded=expanded, settings=settings)
+
+    def quit_pet(self):
+        # Restore the editor for its normal Save / Discard / Cancel flow.
+        self.edit()
+        self.close()
 
     def toggle_typing_preview(self, enabled):
         self.typing_preview_enabled = enabled
@@ -2239,6 +2294,7 @@ class Studio(DockWindow):
         self.pet.stop_motion()
         self.pet.typing_preview.stop()
         if self.companion is not None:
+            self.companion.suspend()
             self.companion.hide()
         self.pet.hide()
         self.stop()
@@ -2288,6 +2344,13 @@ class Studio(DockWindow):
         except OSError as exc:
             QMessageBox.warning(self, tr("Save project"), tr(str(exc)))
             return False
+        if self.companion is not None:
+            if self.path is None or self.path == path:
+                profile_for(self.companion_settings, path, self.companion.profile)
+            else:
+                self.release_companion()
+        elif self.path == path:
+            profile_for(self.companion_settings, path)
         self.path = path
         self.update_document_title()
         self.history.setClean()
@@ -2331,6 +2394,7 @@ class Studio(DockWindow):
                 QMessageBox.warning(self, tr("Open project"), tr(str(exc)))
                 return
             self.reset_edit()
+            self.release_companion()
             self.p, self.path = project, path
             self.update_document_title()
             self.saved_version = path, sha256(source).digest()

@@ -12,10 +12,15 @@ def _help():
     return "\n".join([
         tr("Open Kantan Deskpet or inspect a saved pet."),
         "deskpet [--language LANG] [--edit] [2D | Skeletal | FILE]",
+        "deskpet FILE [--chat | --chat-expanded] [--position X,Y] [--stay]",
         "deskpet [--language LANG] validate FILE [--json]",
         "deskpet [--language LANG] info FILE [--json]", "",
         "--language    " + tr("Set the interface language.") + " (system, en, ru, zh_CN, zh_TW, ja)",
         "--edit        " + tr("Open a saved pet directly in its editor."),
+        "--chat        " + tr("Open compact chat at startup."),
+        "--chat-expanded  " + tr("Open expanded chat at startup."),
+        "--position X,Y   " + tr("Set the pet's starting position."),
+        "--stay        " + tr("Start with automatic movement off."),
         "validate      " + tr("Check a saved pet file."),
         "info          " + tr("Show saved pet details."),
         "--json        " + tr("Print machine-readable JSON."),
@@ -36,11 +41,27 @@ def parse(argv):
         parser.add_argument("--" + flag, action="store_true")
     parser.add_argument("-h", "--help", action="store_true")
     parser.add_argument("--language")
+    chat = parser.add_mutually_exclusive_group()
+    chat.add_argument("--chat", action="store_true")
+    chat.add_argument("--chat-expanded", action="store_true")
+    parser.add_argument("--stay", action="store_true")
+    parser.add_argument("--position")
     parser.add_argument("target", nargs="?")
     parser.add_argument("file", nargs="?")
-    args = parser.parse_intermixed_args(argv)
+    # argparse otherwise treats negative monitor coordinates as options.
+    tokens = iter(argv)
+    args = parser.parse_intermixed_args(
+        ["--position=" + next(tokens, "") if token == "--position" else token for token in tokens])
     args.command = args.target if args.target in ("info", "validate") else None
     if not (args.help or args.version):
+        if args.chat or args.chat_expanded or args.position is not None or args.stay:
+            if args.command or args.edit or args.target in (None, "2D", "Skeletal"):
+                raise ValueError()
+            if args.position is not None:
+                x, y = map(int, args.position.split(","))
+                if max(abs(x), abs(y)) > 1_000_000:
+                    raise ValueError()
+                args.position = (x, y)
         if args.command and (not args.file or args.edit):
             raise ValueError()
         if not args.command and (args.file or args.json):
@@ -155,7 +176,18 @@ def launch_gui(args):
         editor.history.resetClean()
         editor.update_history_controls()
     if project is not None and not edit:
+        from PySide6.QtCore import QPoint, QTimer
+        if args.position is not None:
+            x, y = args.position
+            screen = app.screenAt(QPoint(x, y)) or app.primaryScreen()
+            area = screen.availableGeometry()
+            editor.pet.move_pet(max(area.left(), min(x, area.right() + 1 - editor.pet.width())),
+                                max(area.top(), min(y, area.bottom() + 1 - editor.pet.height())))
+        if args.stay:
+            editor.pet.explore = False
         editor.desktop()
+        if args.chat or args.chat_expanded:
+            QTimer.singleShot(0, lambda: editor.show_companion(expanded=args.chat_expanded))
     else:
         editor.show()
     return app.exec()

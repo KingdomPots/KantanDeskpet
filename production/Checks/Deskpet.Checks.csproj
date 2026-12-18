@@ -5,6 +5,8 @@
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Core/Deskpet.Core.csproj" /></ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../../dialogue.json" LogicalName="Deskpet.dialogue.json" />
+    <Compile Include="../Player/OfflineChat.cs" Link="OfflineChat.cs" />
     <Compile Include="../Studio/PaintPixels.cs" Link="PaintPixels.cs" />
   </ItemGroup>
 </Project>

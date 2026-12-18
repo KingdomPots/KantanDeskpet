@@ -159,7 +159,7 @@ Get-ChildItem icons/state-designs/*.json | ForEach-Object {
 
 ## Desktop activity and animation
 
-Desktop pet mode follows the saved state assignments. It plays the assigned **Inactive** action after 15 seconds without input. When input resumes, it plays **Input resumes** once before checking for sustained typing. Three detected typing-key presses within 1.2 seconds trigger the **Sustained typing** action. You can assign a one-shot **Typing paused** action between typing and the **Awake** action. The pet uses input timing and transient key-down states and records no typed text. Its right-click menu lets you preview an action or resume **Follow desktop activity**.
+Desktop pet mode follows the saved state assignments. It plays the assigned **Inactive** action after 15 seconds without input. When input resumes, it plays **Input resumes** once before checking for sustained typing. Three detected typing-key presses within 1.2 seconds trigger the **Sustained typing** action. You can assign a one-shot **Typing paused** action between typing and the **Awake** action. The pet uses input timing and transient key-down states and records no typed text. Its right-click menu lets you preview an action or resume **Follow activity**.
 
 In both editors, use the controls on the left of the timeline to select, add, duplicate, rename, or remove actions. When the timeline is docked on either side, these controls move above the track. Open the picker below the animation name to assign one or more states. Each state uses one action. Click an assigned state again to restore its fallback. Required states fall back to **Idle**, **Typing paused** falls back to the awake action, and movement states use the current action. An animation can also stay unassigned. Choose **Behaviour → Manage all states** to edit the full list together.
 
@@ -171,11 +171,41 @@ To try a custom state animation, duplicate **Active**, give it a name, edit its 
 
 ## Companion
 
-In **Desktop pet** mode, right-click the pet and open **Companion → Chat** or **Companion → Settings**.
+Right-click the pet for **Open chat**, **Open Studio**, **Animations**, **Follow activity**, **Voice**, **Settings**, **Language**, **About** and **Quit pet**. The standard player also has **Movement** and **Typing preview**. Double-clicking the pet opens its editor. **Quit pet** leaves a separate Studio editor running. In the integrated editor, you'll be prompted to save unsaved work.
 
-- **Typing preview** in that same submenu enables a small bubble beside the pet. It follows the focused editable field across supported Windows apps, displays recent changes, offers local spelling suggestions, and clears after about two seconds or when focus leaves the field. It uses Windows UI Automation, skips protected fields, and keeps the preview local and in memory. Enable it for the current Deskpet session. For the Windows reader, install `comtypes` with `python -m pip install comtypes`.
-- **Settings** lets you choose how the pet addresses you, its chat personality, the local spelling language (for example `en-US`), and the speech voice.
-- **Chat** uses an OpenAI-compatible Chat Completions API. Click **API settings** in Chat to enter your provider’s API base URL, model ID, and key if required. Deskpet accepts HTTPS and localhost HTTP. Sent chat messages, the recent conversation, and your name and personality preferences go to the selected API. API keys and conversation history are kept in memory for the current session. **Read reply** speaks the latest response and **New chat** clears the conversation.
+**Open chat** focuses a compact message bar. Press Enter or numpad Enter to send, Shift + Enter for a new line, or Escape to dismiss. The arrow button or Ctrl + E switches between the compact bar and the full conversation without losing your draft. Right-click the pet and choose **Close chat** to dismiss either view. Chat reopens compact by default.
+
+### Compare the portable players
+
+After building, run [Test Chat.bat](<Test Chat.bat>) in the repository root. It loads the same hand-drawn sample on the left in Kantan Deskpet and on the right in Studio’s player with both compact chatboxes open. This shortcut is for development and stays outside the installers.
+
+Both players accept the following options after a project path. Use `--chat` for compact chat or `--chat-expanded` for the full window. Omit both for a pet without a chatbox. `--position X,Y` sets the upper-left corner in logical desktop coordinates. `--stay` starts the pet without automatic wandering. Studio’s player is stationary by default.
+
+```powershell
+& ".\dist\Kantan Deskpet\Kantan Deskpet.exe" ".\production\fixtures\hand-drawn.deskpet" --position 180,200 --stay --chat
+& ".\dist\Kantan Deskpet Studio\player\Deskpet.Player.exe" ".\production\fixtures\hand-drawn.deskpet" --position 800,200 --chat-expanded
+```
+
+### Offline chat and speech
+
+Try `/name Mochi`, `What's your name?`, `Call me Alex`, `Tell me a joke`, `What time is it?`, `Jump!` or `/help`. Rename the pet with `/name Yuki` or enter `/name` and answer the prompt. Use `/cancel` to leave the prompt. Offline conversations use built-in phrases in the selected interface language. Change **Personality** to vary greetings.
+
+Replies appear in the chat history and in a floating bubble beside the pet. Enable **Read chat replies aloud** or **Speak replies** to use a Windows voice. Type `mute` or `unmute` to switch speech off or on. If you create clips named `Thinking` and `Talking`, the player can show them while waiting for an API response and displaying a reply.
+
+Names and preferences are local to each edition and Windows account. They do not travel in shared artwork files. Save a new pet to keep its name. The Studio player uses the project path for identity, so moving the file can require naming it again.
+
+### Optional AI chat
+
+1. Open **Settings** in the Python player or **Chat settings** in Studio’s player.
+2. Select **DeepSeek** and paste your API key. The endpoint and model are filled in. Other options include OpenAI, Gemini, Claude, OpenRouter, Ollama, LM Studio and custom OpenAI-compatible servers. Enter the installed model ID for a local server.
+3. **Test connection** makes a short request without your conversation. The provider may charge for requests, including tests.
+4. In the Python player turn on **Enable AI conversation**. In Studio’s player selecting a provider enables it. To return to built-in responses, turn AI off or select **Offline**.
+
+Local commands stay on the device. AI requests send the current message, recent AI conversation, pet and user names and personality to the selected endpoint. Typing preview and desktop activity are excluded. Only HTTPS and loopback HTTP are accepted. Changing provider clears the key and AI context. Keys and conversations stay in memory for the session. **New chat** clears the transcript and AI context. If a request fails, the pet answers offline without forwarding your message elsewhere.
+
+### Typing preview (Python player)
+
+- **Typing preview** on the pet menu enables a small bubble beside the pet. It follows the focused editable field across supported Windows apps, displays recent changes, offers local spelling suggestions, and clears after about two seconds or when focus leaves the field. It uses Windows UI Automation, skips protected fields, and keeps the preview local and in memory. Enable it for the current Deskpet session. For the Windows reader, install `comtypes` with `python -m pip install comtypes`.
 
 ## Interface icons
 
