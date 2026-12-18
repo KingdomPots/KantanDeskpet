@@ -19,7 +19,7 @@ public static class AppLanguage
         var version = typeof(AppLanguage).Assembly.GetName().Version!.ToString(2);
         return string.Join("\n\n", ProductName + " " + Get("Version {version}").Replace("{version}", version),
             Get("Draw, rig and animate interactive desktop pets with frame-by-frame or skeletal animation."),
-            Get("Produced by Kingdom Pots"), Get("AI assistance: Codex"),
+            Get("Produced by Kingdom Pots"), Get("Co-developer") + " · Сосиска", Get("AI assistance: Codex"),
             Get("Application and interface") + " · C# / .NET 10 / " + framework);
     }
 

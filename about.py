@@ -5,7 +5,7 @@ from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtGui import QActionGroup
 from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QLabel,
                                QMessageBox, QTextBrowser, QVBoxLayout)
-from app_metadata import PRODUCER, VERSION
+from app_metadata import CO_DEVELOPER, PRODUCER, VERSION
 from localization import (LANGUAGES, bind, on_language_change, preference,
                           product_name, set_language, tr)
 
@@ -90,6 +90,7 @@ def show_about(parent):
     for line in (
         tr("Draw, rig and animate interactive desktop pets with frame-by-frame or skeletal animation."),
         tr("Produced by {producer}").format(producer=PRODUCER),
+        tr("Co-developer") + "  ·  " + CO_DEVELOPER,
         tr("AI-assisted development") + "  ·  Codex",
         tr("Application and interface") + "  ·  Python, Qt 6 / PySide6",
         tr("Painting") + "  ·  KantanPainter, JavaScript, Qt WebEngine",

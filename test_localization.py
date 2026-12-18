@@ -75,7 +75,7 @@ def test_all_languages():
                     dialog.reject()
             QTimer.singleShot(0, inspect)
             show_about(library)
-            assert all(any(text in line for line in labels) for text in ("0.2", "Kingdom Pots", "Codex", product_name()))
+            assert all(any(text in line for line in labels) for text in ("0.2", "Kingdom Pots", "Сосиска", "Codex", product_name()))
         initialize("en")
         for mode in ("2D", "Skeletal"):
             check_window(app, Studio(mode, settings), mode)
