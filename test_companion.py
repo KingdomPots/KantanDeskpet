@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -51,6 +52,21 @@ def wait_for_reply(companion):
     raise AssertionError("No local API reply")
 
 
+def check_speech(companion):
+    assert companion.voices
+    companion.speech.setVolume(0)
+    states = []
+    companion.speech.stateChanged.connect(states.append)
+    companion.speak("This is a test of the Deskpet voice.")
+    for _ in range(100):
+        if QTextToSpeech.Speaking in states:
+            break
+        QTest.qWait(20)
+    assert QTextToSpeech.Speaking in states
+    assert not companion.speech.errorString()
+    companion.speech.stop()
+
+
 def check_companion(mode, settings, endpoint, requests):
     studio = Studio(mode, settings)
     studio.show()
@@ -73,22 +89,13 @@ def check_companion(mode, settings, endpoint, requests):
     assert companion.greeting.text() == "Hi, Captain."
     companion.language.setText("en-US")
     overlay = studio.pet.typing_preview
-    overlay.show_text(overlay.generation, "teh ", "teh")
-    assert overlay.bubble.isVisible() and "Spelling · the" in overlay.bubble.text()
+    if os.name == "nt":  # spelling.py uses the Windows Spell Checking API
+        overlay.show_text(overlay.generation, "teh ", "teh")
+        assert overlay.bubble.isVisible() and "Spelling · the" in overlay.bubble.text()
     overlay.show_text(overlay.generation, "", "")
     assert not overlay.bubble.isVisible() and not overlay.bubble.text()
-    assert companion.voices
-    companion.speech.setVolume(0)
-    states = []
-    companion.speech.stateChanged.connect(states.append)
-    companion.speak("This is a test of the Deskpet voice.")
-    for _ in range(100):
-        if QTextToSpeech.Speaking in states:
-            break
-        QTest.qWait(20)
-    assert QTextToSpeech.Speaking in states
-    assert not companion.speech.errorString()
-    companion.speech.stop()
+    if os.name == "nt":  # other systems may have no speech engine installed
+        check_speech(companion)
 
     companion.tabs.setCurrentIndex(0)
     companion.endpoint.setText(endpoint)
@@ -115,7 +122,7 @@ def check_companion(mode, settings, endpoint, requests):
     studio.close()
 
 
-def check_edits():
+def test_recent_edits():
     edits = RecentEdits()
     assert edits.update(Reading((1,), "Existing ")) == ("", "")
     assert edits.update(Reading((1,), "Existing teh")) == ("teh", "")
@@ -127,13 +134,22 @@ def check_edits():
     assert edits.update(None) is None
 
 
-if __name__ == "__main__":
-    check_edits()
-    app = QApplication(["Deskpet Companion tests"])
+def test_chat_url():
     assert chat_url("http://example.org/v1") is None
     assert chat_url("https://example.org/v1/chat/completions").path() == "/v1/chat/completions"
-    with TemporaryDirectory() as folder, mock_api() as (endpoint, requests):
-        settings = QSettings(str(Path(folder)/"companion.ini"), QSettings.IniFormat)
+
+
+def test_companion(qapp, tmp_path):
+    with mock_api() as (endpoint, requests):
+        settings = QSettings(str(tmp_path/"companion.ini"), QSettings.IniFormat)
         for mode in ("2D", "Skeletal"):
             check_companion(mode, settings, endpoint, requests)
             print(mode, "desktop Companion, spelling, speech, chat, and settings passed")
+
+
+if __name__ == "__main__":
+    test_recent_edits()
+    test_chat_url()
+    app = QApplication(["Deskpet Companion tests"])
+    with TemporaryDirectory() as folder:
+        test_companion(app, Path(folder))

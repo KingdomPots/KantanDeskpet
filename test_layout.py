@@ -134,7 +134,7 @@ def exercise_editor(window):
     settle()
 
 
-def main():
+def test_editor_layouts():
     app = QApplication.instance() or QApplication([])
     if app.platformName() == "offscreen":
         # Windows' offscreen plugin can otherwise report square glyphs for every letter.
@@ -165,4 +165,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    test_editor_layouts()

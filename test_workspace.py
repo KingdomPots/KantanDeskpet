@@ -600,7 +600,7 @@ def check_docks(window):
         assert panel.isFloating()
         panel.move(-40000, -40000)
         window._recover_offscreen_floats()
-        assert any(screen.availableGeometry().intersects(panel.frameGeometry()) for screen in app.screens())
+        assert any(screen.availableGeometry().intersects(panel.frameGeometry()) for screen in QApplication.screens())
         panel.pin.click()
         assert not panel.isFloating() and not panel.float_button.isEnabled()
         panel.pin.click()
@@ -612,91 +612,100 @@ def check_docks(window):
     window.tabifyDockWidget(first, second)
     assert second in window.tabifiedDockWidgets(first)
     window.reset_layout()
-    app.processEvents()
+    QApplication.processEvents()
     assert [window.dockWidgetArea(panel) for panel in window.panels] == defaults
     assert not window.tabifiedDockWidgets(first)
 
 
-app = QApplication(["Kantan Deskpet tests"])
-with tempfile.TemporaryDirectory() as folder:
-    for mode in ("2D", "Skeletal"):
-        settings = QSettings(str(Path(folder)/(mode+".ini")), QSettings.IniFormat)
-        editor = Studio(mode, settings)
-        editor.show()
+def check_editor(app, folder, mode):
+    settings = QSettings(str(Path(folder)/(mode+".ini")), QSettings.IniFormat)
+    editor = Studio(mode, settings)
+    editor.show()
+    app.processEvents()
+    assert not editor.dirty
+    if mode == "Skeletal":
+        check_property_drags(editor)
+        check_sizing(editor)
+        check_inspector(editor)
         app.processEvents()
-        assert not editor.dirty
-        if mode == "Skeletal":
-            check_property_drags(editor)
-            check_sizing(editor)
-            check_inspector(editor)
-            app.processEvents()
-            check_docks(editor.painter)
-            editor.painter.addDockWidget(Qt.BottomDockWidgetArea, editor.painter.panels[0])
-            app.processEvents()
-        check_paint_cursor(editor)
-        check_tablet(editor)
-        check_live_strokes(editor)
-        for tool in ("Brush", "Pencil", "Fill", "Eraser"):
-            editor.set_tool(tool)
-            before = editor.art().tobytes()
-            x, y = (120, 120) if mode == "2D" else (38, 38)
-            editor.press(x, y)
-            if editor.dragging:
-                editor.queue_point(x+3, y+1)
-                editor.release(x+7, y+2)
-            assert editor.art().tobytes() != before, tool
-            editor.undo_edit()
-            assert editor.art().tobytes() == before
-        editor.set_tool("Eyedropper")
+        check_docks(editor.painter)
+        editor.painter.addDockWidget(Qt.BottomDockWidgetArea, editor.painter.panels[0])
+        app.processEvents()
+    check_paint_cursor(editor)
+    check_tablet(editor)
+    check_live_strokes(editor)
+    for tool in ("Brush", "Pencil", "Fill", "Eraser"):
+        editor.set_tool(tool)
+        before = editor.art().tobytes()
+        x, y = (120, 120) if mode == "2D" else (38, 38)
         editor.press(x, y)
-        assert editor.tool == "Brush"
-        check_edit_history(editor, folder)
-        if mode == "Skeletal":
-            check_rest_pose(editor, folder)
-            check_component_workspace(editor, folder)
-        check_action_workflow(editor, folder)
-        editor.set_ground((123, 201))
-        editor.set_animation_value("Assign state action", editor.p.rules, "Landing", "Wave")
-        editor.path = Path(folder)/(mode+".deskpet")
-        assert editor.save() and not editor.dirty
+        if editor.dragging:
+            editor.queue_point(x+3, y+1)
+            editor.release(x+7, y+2)
+        assert editor.art().tobytes() != before, tool
         editor.undo_edit()
-        assert editor.dirty
-        editor.redo_edit()
-        assert not editor.dirty
-        reopened = load_project(None, editor.path)
-        assert reopened.mode == mode
-        assert reopened.ground == (123, 201) and reopened.rules["Landing"] == "Wave"
-        if mode == "2D":
-            assert reopened.actions["Idle"][0].tobytes() == editor.p.actions["Idle"][0].tobytes()
-        else:
-            for component, layers in editor.p.parts.items():
-                assert [layer.image.tobytes() for layer in reopened.parts[component]] == [
-                    layer.image.tobytes() for layer in layers
-                ]
-        editor.desktop()
-        app.processEvents()
-        assert editor.pet.isVisible() and not editor.isVisible()
-        editor.edit()
-        check_docks(editor)
-        dock = editor.panels[0]
-        editor.addDockWidget(Qt.LeftDockWidgetArea, editor.timeline_dock)
-        editor.addDockWidget(Qt.RightDockWidgetArea, dock)
-        dock.pin.click()
-        app.processEvents()
-        side_width = editor.timeline_dock.width()
-        editor.close()
-        restored = Studio(mode, settings)
-        restored.show()
-        app.processEvents()
-        assert restored.dockWidgetArea(restored.timeline_dock) == Qt.LeftDockWidgetArea
-        assert restored.timeline_dock.width() <= side_width + 10
-        if mode == "Skeletal":
-            assert restored.painter.dockWidgetArea(restored.painter.panels[0]) == Qt.BottomDockWidgetArea
-        assert restored.panels[0].pin.isChecked()
-        assert restored.dockWidgetArea(restored.panels[0]) == Qt.RightDockWidgetArea
-        restored.reset_layout()
-        app.processEvents()
-        assert restored.dockWidgetArea(restored.timeline_dock) == Qt.BottomDockWidgetArea
-        assert restored.timeline_dock.height() < 220
-        restored.close()
-        print(mode, "painting, undo, project, desktop, docking and persistence passed")
+        assert editor.art().tobytes() == before
+    editor.set_tool("Eyedropper")
+    editor.press(x, y)
+    assert editor.tool == "Brush"
+    check_edit_history(editor, folder)
+    if mode == "Skeletal":
+        check_rest_pose(editor, folder)
+        check_component_workspace(editor, folder)
+    check_action_workflow(editor, folder)
+    editor.set_ground((123, 201))
+    editor.set_animation_value("Assign state action", editor.p.rules, "Landing", "Wave")
+    editor.path = Path(folder)/(mode+".deskpet")
+    assert editor.save() and not editor.dirty
+    editor.undo_edit()
+    assert editor.dirty
+    editor.redo_edit()
+    assert not editor.dirty
+    reopened = load_project(None, editor.path)
+    assert reopened.mode == mode
+    assert reopened.ground == (123, 201) and reopened.rules["Landing"] == "Wave"
+    if mode == "2D":
+        assert reopened.actions["Idle"][0].tobytes() == editor.p.actions["Idle"][0].tobytes()
+    else:
+        for component, layers in editor.p.parts.items():
+            assert [layer.image.tobytes() for layer in reopened.parts[component]] == [
+                layer.image.tobytes() for layer in layers
+            ]
+    editor.desktop()
+    app.processEvents()
+    assert editor.pet.isVisible() and not editor.isVisible()
+    editor.edit()
+    check_docks(editor)
+    dock = editor.panels[0]
+    editor.addDockWidget(Qt.LeftDockWidgetArea, editor.timeline_dock)
+    editor.addDockWidget(Qt.RightDockWidgetArea, dock)
+    dock.pin.click()
+    app.processEvents()
+    side_width = editor.timeline_dock.width()
+    editor.close()
+    restored = Studio(mode, settings)
+    restored.show()
+    app.processEvents()
+    assert restored.dockWidgetArea(restored.timeline_dock) == Qt.LeftDockWidgetArea
+    assert restored.timeline_dock.width() <= side_width + 10
+    if mode == "Skeletal":
+        assert restored.painter.dockWidgetArea(restored.painter.panels[0]) == Qt.BottomDockWidgetArea
+    assert restored.panels[0].pin.isChecked()
+    assert restored.dockWidgetArea(restored.panels[0]) == Qt.RightDockWidgetArea
+    restored.reset_layout()
+    app.processEvents()
+    assert restored.dockWidgetArea(restored.timeline_dock) == Qt.BottomDockWidgetArea
+    assert restored.timeline_dock.height() < 220
+    restored.close()
+    print(mode, "painting, undo, project, desktop, docking and persistence passed")
+
+
+def test_workspace(qapp, tmp_path):
+    for mode in ("2D", "Skeletal"):
+        check_editor(qapp, tmp_path, mode)
+
+
+if __name__ == "__main__":
+    application = QApplication(["Kantan Deskpet tests"])
+    with tempfile.TemporaryDirectory() as folder:
+        test_workspace(application, Path(folder))

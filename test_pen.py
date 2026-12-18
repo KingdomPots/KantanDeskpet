@@ -215,9 +215,13 @@ def exercise(app, folder, mode):
     app.processEvents()
 
 
+def test_tablet_input(qapp, tmp_path):
+    for name in ("2D", "Skeletal"):
+        exercise(qapp, tmp_path, name)
+
+
 if __name__ == "__main__":
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     application = QApplication(["Deskpet tablet tests"])
     with TemporaryDirectory() as root:
-        for name in ("2D", "Skeletal"):
-            exercise(application, Path(root), name)
+        test_tablet_input(application, Path(root))

@@ -144,8 +144,12 @@ def exercise(app, folder, mode, cycles):
     )
 
 
+def test_drawing_tools(qapp, tmp_path):
+    for mode in ("2D", "Skeletal"):
+        exercise(qapp, tmp_path, mode, 12)
+
+
 if __name__ == "__main__":
     app = QApplication(["Deskpet drawing tests"])
     with TemporaryDirectory() as folder:
-        for mode in ("2D", "Skeletal"):
-            exercise(app, Path(folder), mode, 12)
+        test_drawing_tools(app, Path(folder))

@@ -53,7 +53,7 @@ def check_window(app, window, mode):
     app.processEvents()
 
 
-def main():
+def test_all_languages():
     app = QApplication.instance() or QApplication([])
     with tempfile.TemporaryDirectory() as tmp:
         settings = QSettings(str(Path(tmp) / "test.ini"), QSettings.IniFormat)
@@ -83,4 +83,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    test_all_languages()

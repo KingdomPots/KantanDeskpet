@@ -77,6 +77,17 @@ The command-line entry points are `python deskpet.py 2D` and `python deskpet.py 
 
 Each command opens its own editor. Select **Desktop pet** to run the current action in a draggable, always-on-top window. Right-click the visible pet to pick an action. Double-click it to return to the same project. Save and Open use a local `.deskpet` project containing the artwork and its proportions or frames.
 
+### Python tests
+
+Install pytest once, then run the whole suite from the repository root:
+
+```powershell
+python -m pip install pytest
+python -m pytest
+```
+
+The suite runs off-screen by default. Set `QT_QPA_PLATFORM=windows` first to watch the windows. You can still run a single file on its own, for example `python -B test_layout.py`. The spelling and voice checks need Windows and are skipped on other systems.
+
 ## Workspace and painting
 
 Use **Ctrl+Space** to start or stop playback. **Ctrl+Left** and **Ctrl+Right** step one frame at a time. In Skeletal, the diamonds under the slider mark saved keys. Click or drag anywhere on the track to seek. Hover over a shortened project name to see the full path.
