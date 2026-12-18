@@ -86,7 +86,7 @@ python -m pip install pytest
 python -m pytest
 ```
 
-The suite runs off-screen by default. Set `QT_QPA_PLATFORM=windows` first to watch the windows. You can still run a single file on its own, for example `python -B test_layout.py`. The spelling and voice checks need Windows and are skipped on other systems.
+The suite runs off-screen by default. Set `QT_QPA_PLATFORM=windows` first to watch the windows. You can still run a single file on its own, for example `python -B test_layout.py`. Run the Companion checks separately on Windows with `python -B test_companion.py`, because they use Windows spelling and speech.
 
 ## Workspace and painting
 
