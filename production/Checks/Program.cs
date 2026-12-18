@@ -4,6 +4,12 @@ using Deskpet.Core;
 using Deskpet.Studio;
 
 CheckPen();
+Require(OfflineChat.Intent("what's your name?") == "identity");
+Require(OfflineChat.Intent("/help") == "help");
+Require(OfflineChat.Intent("What time is it?") == "time");
+Require(OfflineChat.Intent("Explain how to mute my phone") == null);
+Require(OfflineChat.Reply("name_set", "Mochi").Contains("Mochi"));
+Require(OfflineChat.Reply("intro").Contains("/name"));
 
 Require(AppLanguage.Choices.Contains("zh_TW"));
 Require(AppLanguage.About("WinUI").Contains("Kingdom Pots"));

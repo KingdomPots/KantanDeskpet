@@ -34,6 +34,7 @@ analysis = Analysis(
     [str(root / "deskpet.py")],
     pathex=[str(root)],
     datas=[
+        (str(root / "dialogue.json"), "."),
         (str(root / "icons" / "Deskpet.ico"), "icons"),
         (str(root / "paint" / "painter-core.js"), "paint"),
         (str(root / "icons" / "lucide"), "icons/lucide"),

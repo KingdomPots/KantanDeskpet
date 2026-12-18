@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using Deskpet.Core;
 using Microsoft.UI.Xaml;
@@ -67,6 +70,7 @@ internal sealed class StudioWindow : Window
     private PaintWindow? painter;
     private SkeletalEditSession? edit;
     private string? projectPath;
+    private string? projectWindowProperty;
     private bool closing;
     private bool choosing;
 
@@ -404,7 +408,8 @@ internal sealed class StudioWindow : Window
                 frameActions.SelectedItem = frameActions.Items.OfType<ListViewItem>().First(item => Equals(item.Tag, "Idle"));
             }
             status.Text = Path.GetFileName(path);
-            projectPath = path;
+            projectPath = Path.GetFullPath(path);
+            RegisterProjectWindow();
             UpdateEditingButtons();
             await rigPreview.Reload();
         }
@@ -413,6 +418,22 @@ internal sealed class StudioWindow : Window
             status.Text = $"{AppLanguage.Get("Error")}: {error.Message}";
         }
     }
+
+    private void RegisterProjectWindow()
+    {
+        var window = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        if (projectWindowProperty != null)
+            RemoveProp(window, projectWindowProperty);
+        projectWindowProperty = "Kantan.Deskpet.Studio.Project." + Convert.ToHexString(
+            SHA256.HashData(Encoding.UTF8.GetBytes(projectPath!.ToUpperInvariant())));
+        SetProp(window, projectWindowProperty, new IntPtr(1));
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern bool SetProp(IntPtr window, string name, IntPtr value);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr RemoveProp(IntPtr window, string name);
 
     private async Task ShowDrawingFrame()
     {
@@ -822,6 +843,8 @@ internal sealed class StudioWindow : Window
             var launch = new ProcessStartInfo(exe);
             snapshot = edit?.WritePreview() ?? drawingEdit?.WritePreview();
             launch.ArgumentList.Add(snapshot ?? projectPath);
+            launch.ArgumentList.Add("--identity");
+            launch.ArgumentList.Add(projectPath);
             if (snapshot != null)
                 launch.ArgumentList.Add("--temporary");
             if (previewClip != null)

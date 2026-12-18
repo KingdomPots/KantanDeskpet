@@ -99,3 +99,19 @@ def test_product_names():
     for code, name in (("ru", "Kantan Deskpet"), ("zh_CN", "简单桌宠"),
                        ("zh_TW", "簡單桌寵"), ("ja", "簡単デスクペット")):
         assert invoke("--language", code, "--version").stdout.strip() == f"{name} 0.2"
+
+
+def test_chat_launch_options():
+    from cli import parse
+    args = parse(["pet.deskpet", "--position", "-500,150", "--stay", "--chat"])
+    assert args.chat and args.position == (-500, 150) and args.stay
+    assert parse(["--chat-expanded", "pet.deskpet"]).chat_expanded
+    assert not parse(["pet.deskpet"]).chat
+    for options in (["--chat"], ["--edit", "--chat", "a"], ["--chat", "validate", "a"],
+                    ["--chat", "--chat-expanded", "a"], ["a", "--position", "4,2,3"],
+                    ["a", "--position", "no"], ["--stay", "2D"]):
+        try:
+            parse(options)
+        except ValueError:
+            continue
+        raise AssertionError(options)
